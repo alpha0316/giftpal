@@ -1,0 +1,204 @@
+<aside class="side" id="panel">
+  <h1>Add to Wishlist<br>Prototype</h1>
+  <p class="sub">Click through the flow like a real user. Everything is tappable — progress ticks off on the left.</p>
+  <ol class="steps" id="steps"></ol>
+  <button class="reset" onclick="resetAll()">↺ Restart prototype</button>
+  <details class="notes" open>
+    <summary>Design notes</summary>
+    <h5>Screens in this build</h5>
+    <ul><li>Home → heart → Create Wishlist (+ keyboard)</li><li>Select Occasion · Pick a Date</li><li>Saved toast · Wishlists list</li><li>Wishlist detail: Overview, Wishes, People (empty + filled)</li><li>Options menu · Share sheet</li><li>Add Your Own Wish · Confirm Gift (link paste)</li></ul>
+    <h5>Tokens</h5>
+    <div class="sw-row"><span><i style="background:#96008A"></i>Primary #96008A</span><span><i style="background:#FBD9F3"></i>Tint #FBD9F3</span><span><i style="background:#22B35A"></i>Success #22B35A</span><span><i style="background:#FF1493"></i>Saved heart #FF1493</span><span><i style="background:#F0283C"></i>Danger #F0283C</span></div>
+    <ul style="margin-top:8px"><li>Font: Inter Tight 400/500/600/700</li><li>Frame 390 × 844, sheets radius 38, buttons 54 high pill</li><li>Fields 46 high, radius 10, border #D2D2D9</li></ul>
+    <h5>Behaviour</h5>
+    <ul><li>Wishlist needs a name; picking an occasion pre-fills one.</li><li>Completion goal = 3 wishes (0 → 33 → 67 → 100%).</li><li>Overview stats are demo data once a wish exists.</li><li>Any pasted link resolves to the Premium Flower Bouquet.</li><li>People rows import 12 demo pals.</li><li>Delete asks for a second tap.</li></ul>
+    <h5>Copy fixes vs. Figma</h5>
+    <ul><li>“Waitlist” → “Wishlist”</li><li>“Counties” → “Countries”</li><li>Price field label (was a duplicate “What Would You Like?”)</li><li>Button “Add Your Wishlist” → “Add Your Wish”</li><li>Calendar weekday header: SUN–SAT</li></ul>
+  </details>
+</aside>
+
+<button class="fabx" id="fabx" onclick="togglePanel()" aria-label="Prototype info"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-8 8H5l1.800-3A8 8 0 1 1 20 12Z"/><circle cx="12" cy="12" r="2.600"/><path d="m14 14 2 2"/></svg></button>
+<div class="rot">Rotate your phone to portrait to use the prototype</div>
+<div class="stage" id="stage"><div class="phone" id="phone">
+  <div class="statusbar"><span>9:41</span>
+    <span class="r">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="#000"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 14 0M4 7a6.4 6.4 0 0 1 9 0"/><circle cx="8.5" cy="10" r="1.2" fill="#000" stroke="none"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2.2" fill="#000"/><rect x="24" y="4.2" width="2" height="4.6" rx="1" fill="#000" opacity=".4"/></svg>
+    </span>
+  </div>
+  <div class="homebar"></div>
+
+  <!-- HOME -->
+  <section class="screen" id="home">
+    <div class="hd">
+      <div class="greet"><img src="assets/png-01.png" alt=""><div><b>Heyy Prince 👋🏽</b><p>Who are we making smile today?</p></div>
+        <svg class="bell" width="24" height="24" viewBox="0 0 24 24" fill="#6a6a72"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.4H9.6A2.4 2.4 0 0 0 12 22Zm7-6.2V11a7 7 0 0 0-5.2-6.8V3.5a1.8 1.8 0 0 0-3.6 0v.7A7 7 0 0 0 5 11v4.8l-1.8 1.8v1h17.6v-1L19 15.8Z"/></svg></div>
+      <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span id="srch-ph"><em>Search</em><b id="srch-t">“gifts...”</b></span><svg width="22" height="21" viewBox="0 0 19 18" fill="none"><path d="M15.5942 5.9409L15.3892 6.41257C15.3571 6.48937 15.3031 6.55498 15.2338 6.60113C15.1646 6.64728 15.0832 6.6719 15 6.6719C14.9168 6.6719 14.8354 6.64728 14.7662 6.60113C14.6969 6.55498 14.6429 6.48937 14.6108 6.41257L14.4058 5.9409C14.0454 5.1065 13.3853 4.4375 12.5558 4.0659L11.9233 3.7834C11.8466 3.7481 11.7816 3.69154 11.736 3.62042C11.6905 3.54931 11.6662 3.46661 11.6662 3.38215C11.6662 3.29769 11.6905 3.21499 11.736 3.14388C11.7816 3.07276 11.8466 3.0162 11.9233 2.9809L12.5208 2.71507C13.3712 2.33288 14.0426 1.63914 14.3967 0.776734L14.6075 0.267568C14.6385 0.188696 14.6925 0.120983 14.7625 0.0732551C14.8325 0.0255276 14.9153 0 15 0C15.0847 0 15.1675 0.0255276 15.2375 0.0732551C15.3075 0.120983 15.3615 0.188696 15.3925 0.267568L15.6033 0.775901C15.9571 1.63846 16.6282 2.33251 17.4783 2.71507L18.0767 2.98173C18.1532 3.01713 18.2179 3.07369 18.2633 3.14471C18.3087 3.21574 18.3329 3.29827 18.3329 3.38257C18.3329 3.46686 18.3087 3.5494 18.2633 3.62042C18.2179 3.69145 18.1532 3.748 18.0767 3.7834L17.4433 4.06507C16.614 4.43704 15.9542 5.10634 15.5942 5.9409ZM15 8.33424C15.5583 8.33424 16.0942 8.24257 16.5958 8.07423C16.6431 8.43257 16.6667 8.79701 16.6667 9.16757C16.6667 13.7701 12.9358 17.5009 8.33334 17.5009C6.96449 17.5028 5.61641 17.1662 4.40917 16.5209L8.18987e-06 17.5009L0.980008 13.0917C0.334748 11.8845 -0.00191456 10.5364 8.18987e-06 9.16757C8.18987e-06 4.56507 3.73084 0.834234 8.33334 0.834234C9.08834 0.834234 9.81917 0.934234 10.5142 1.12257C10.1381 1.88499 9.96271 2.7307 10.0045 3.57978C10.0462 4.42886 10.3038 5.25328 10.7528 5.97514C11.2018 6.69699 11.8274 7.29245 12.5706 7.70523C13.3138 8.11802 14.1499 8.3345 15 8.33424ZM4.16668 9.16757C4.16668 10.2726 4.60566 11.3324 5.38706 12.1138C6.16846 12.8952 7.22827 13.3342 8.33334 13.3342C9.43841 13.3342 10.4982 12.8952 11.2796 12.1138C12.061 11.3324 12.5 10.2726 12.5 9.16757H10.8333C10.8333 9.83061 10.5699 10.4665 10.1011 10.9353C9.63227 11.4042 8.99638 11.6676 8.33334 11.6676C7.6703 11.6676 7.03442 11.4042 6.56557 10.9353C6.09673 10.4665 5.83334 9.83061 5.83334 9.16757H4.16668Z" fill="url(#aig1)"/><defs><linearGradient id="aig1" x1="9.16643" y1="0" x2="9.16643" y2="17.5009" gradientUnits="userSpaceOnUse"><stop stop-color="#8E008B"/><stop offset="1" stop-color="#FBD2FF"/></linearGradient></defs></svg></div>
+      <div class="cats">
+        <div class="cat on"><img src="assets/cat-all.svg" alt="">All</div>
+        <div class="cat"><img src="assets/png-05.png" alt="">Treats</div>
+        <div class="cat"><img src="assets/cat-flowers.png" alt="">Flowers</div>
+        <div class="cat"><img src="assets/cat-christmas.png" alt="">Experiences</div>
+        <div class="cat"><img src="assets/png-06.png" alt="">Tech</div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="rwrap" id="rwrap"><div class="rtrack" id="rtrack"></div></div>
+      <button class="rpager" id="rpager" onclick="toast(WNOTE)"><span class="rdots" id="rdots"></span><span class="rva">View All</span></button>
+      <h2 class="sec">Featured Gifts</h2>
+      <div class="grid" id="home-grid"></div>
+    </div>
+    <div class="fab"><svg width="30" height="28" viewBox="0 0 19 18" fill="none"><path d="M15.5942 5.9409L15.3892 6.41257C15.3571 6.48937 15.3031 6.55498 15.2338 6.60113C15.1646 6.64728 15.0832 6.6719 15 6.6719C14.9168 6.6719 14.8354 6.64728 14.7662 6.60113C14.6969 6.55498 14.6429 6.48937 14.6108 6.41257L14.4058 5.9409C14.0454 5.1065 13.3853 4.4375 12.5558 4.0659L11.9233 3.7834C11.8466 3.7481 11.7816 3.69154 11.736 3.62042C11.6905 3.54931 11.6662 3.46661 11.6662 3.38215C11.6662 3.29769 11.6905 3.21499 11.736 3.14388C11.7816 3.07276 11.8466 3.0162 11.9233 2.9809L12.5208 2.71507C13.3712 2.33288 14.0426 1.63914 14.3967 0.776734L14.6075 0.267568C14.6385 0.188696 14.6925 0.120983 14.7625 0.0732551C14.8325 0.0255276 14.9153 0 15 0C15.0847 0 15.1675 0.0255276 15.2375 0.0732551C15.3075 0.120983 15.3615 0.188696 15.3925 0.267568L15.6033 0.775901C15.9571 1.63846 16.6282 2.33251 17.4783 2.71507L18.0767 2.98173C18.1532 3.01713 18.2179 3.07369 18.2633 3.14471C18.3087 3.21574 18.3329 3.29827 18.3329 3.38257C18.3329 3.46686 18.3087 3.5494 18.2633 3.62042C18.2179 3.69145 18.1532 3.748 18.0767 3.7834L17.4433 4.06507C16.614 4.43704 15.9542 5.10634 15.5942 5.9409ZM15 8.33424C15.5583 8.33424 16.0942 8.24257 16.5958 8.07423C16.6431 8.43257 16.6667 8.79701 16.6667 9.16757C16.6667 13.7701 12.9358 17.5009 8.33334 17.5009C6.96449 17.5028 5.61641 17.1662 4.40917 16.5209L8.18987e-06 17.5009L0.980008 13.0917C0.334748 11.8845 -0.00191456 10.5364 8.18987e-06 9.16757C8.18987e-06 4.56507 3.73084 0.834234 8.33334 0.834234C9.08834 0.834234 9.81917 0.934234 10.5142 1.12257C10.1381 1.88499 9.96271 2.7307 10.0045 3.57978C10.0462 4.42886 10.3038 5.25328 10.7528 5.97514C11.2018 6.69699 11.8274 7.29245 12.5706 7.70523C13.3138 8.11802 14.1499 8.3345 15 8.33424ZM4.16668 9.16757C4.16668 10.2726 4.60566 11.3324 5.38706 12.1138C6.16846 12.8952 7.22827 13.3342 8.33334 13.3342C9.43841 13.3342 10.4982 12.8952 11.2796 12.1138C12.061 11.3324 12.5 10.2726 12.5 9.16757H10.8333C10.8333 9.83061 10.5699 10.4665 10.1011 10.9353C9.63227 11.4042 8.99638 11.6676 8.33334 11.6676C7.6703 11.6676 7.03442 11.4042 6.56557 10.9353C6.09673 10.4665 5.83334 9.83061 5.83334 9.16757H4.16668Z" fill="url(#aig2)"/><defs><linearGradient id="aig2" x1="9.16643" y1="0" x2="9.16643" y2="17.5009" gradientUnits="userSpaceOnUse"><stop stop-color="#8E008B"/><stop offset="1" stop-color="#FBD2FF"/></linearGradient></defs></svg></div>
+  </section>
+
+  <!-- WISHLISTS -->
+  <section class="screen wl hidden" id="wishlists">
+    <h1>Wishlists</h1>
+    <div class="wlg" id="wlg"></div>
+    <div class="wle hidden" id="wle">
+      <div class="wcar" id="wcar"></div>
+      <h3>Create Your Wishlist</h3>
+      <p>Add gifts, experiences, and treats you’d love to receive. Share your wishlist with friends and family for birthdays, celebrations, or just because.</p>
+      <button class="pbtn pill" id="b-first" onclick="newFromTab()">Add First Wishlist</button>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="screen dt hidden" id="detail">
+    <div class="hero" id="hero" style="background-image:url(assets/jpg-01.jpg)"><div id="hico"><img class="hi" alt="" src="assets/png-07.png" style="left:12.179%;top:14.602%;width:8.077%;animation-duration:3.6s;animation-delay:0s"><img class="hi" alt="" src="assets/png-08.png" style="left:1.026%;top:33.628%;width:7.692%;animation-duration:4.2s;animation-delay:-1.2s"><img class="hi" alt="" src="assets/png-09.png" style="left:8.974%;top:52.212%;width:5.897%;animation-duration:3.9s;animation-delay:-.6s"><img class="hi" alt="" src="assets/png-10.png" style="left:88.718%;top:39.381%;width:11.026%;animation-duration:4.4s;animation-delay:-2s"><img class="hi" alt="" src="assets/png-11.png" style="left:91.795%;top:90.265%;width:5.128%;animation-duration:3.3s;animation-delay:-.9s"></div><div class="demo" id="demo"><button data-d="empty" onclick="setDemo('empty')">Empty</button><button data-d="filled" onclick="setDemo('filled')">Filled</button></div>
+      <button class="hb" onclick="backToList()" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="hbr">
+        <button onclick="openShare()" aria-label="Share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button>
+        <button onclick="openSheet('menu')" aria-label="More"><svg width="18" height="18" viewBox="0 0 24 24" fill="#555"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+      </div>
+      <div class="ht"><div class="occ" id="d-occ"></div><h2 id="d-title"></h2><p id="d-meta"></p></div>
+    </div>
+    <div class="tabs" id="d-tabs"></div>
+    <div class="dbody" id="d-body"></div>
+    <div class="cta">
+      <button class="pbtn" onclick="openAddWish()"><span style="font-size:22px;line-height:1;font-weight:400">+</span> Add Your Wish</button>
+      <button class="sbtn" onclick="goBrowse()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#96008A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Browse Gifts</button>
+    </div>
+  </section>
+
+  <!-- ADD YOUR OWN WISH -->
+  <section class="screen aw hidden" id="addwish">
+    <div class="awh"><button class="circ l static" onclick="awBack()" aria-label="Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><h2>Add Your Own Wish</h2></div>
+    <div class="awb">
+      <div class="row2">
+        <div class="g1"><label class="fl">What Would You Like?</label><div class="fld" id="aw-nf"><input id="aw-name" placeholder="e.g Teakwood soy candle" autocomplete="off" maxlength="80"></div></div>
+        <div><label class="fl">Photo</label><button class="phb" id="aw-photo" onclick="document.getElementById('aw-file').click()" aria-label="Add photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#444"><circle cx="9" cy="8" r="3.2"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500Z"/><path d="m13 20 4-6.500 4.500 6.500Z"/></svg></button><input type="file" id="aw-file" accept="image/*" class="hidden"></div>
+      </div>
+      <div class="row2">
+        <div class="g1"><label class="fl">Price</label><div class="fld in"><span class="cur"><i class="flag gh"></i>₵<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><input id="aw-price" inputmode="decimal" placeholder="0.00" autocomplete="off"></div></div>
+        <div><label class="fl">Qty</label><div class="qty"><button onclick="qtyStep(-1)" aria-label="Less">−</button><b id="aw-qty">1</b><button class="plus" onclick="qtyStep(1)" aria-label="More">+</button></div></div>
+      </div>
+      <label class="fl">Details<small>(Optional)</small></label>
+      <div class="fld"><input id="aw-det" placeholder="Size, color, or a note for gifters" autocomplete="off"></div>
+      <hr class="dash">
+      <label class="fl">Link<small>(Optional)</small></label>
+      <div class="fld in" id="aw-lf"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" style="flex-shrink:0;margin-right:10px"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg><input id="aw-link" placeholder="https://shop.example/item" autocomplete="off"><span id="aw-spin"></span></div>
+      <p class="hint">Paste a link and we’ll fill in the name, picture and price</p>
+      <hr class="dash">
+      <label class="fl">Who Can See It?</label>
+      <div class="vis" id="aw-vis"></div>
+    </div>
+    <div class="awf"><button class="pbtn" id="b-wish" onclick="submitWish()" disabled><span style="font-size:22px;line-height:1;font-weight:400">+</span> Add Your Wish</button></div>
+  </section>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <i class="ear l"></i><i class="ear r"></i>
+    <button data-t="home" class="on"><svg class="ni" viewBox="0 0 24 24" fill="none"><path class="ns" d="M12 18V15" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ns nf" d="M10.0693 2.81985L3.13929 8.36985C2.35929 8.98985 1.85929 10.2998 2.02929 11.2798L3.35929 19.2398C3.59929 20.6598 4.95929 21.8098 6.39929 21.8098H17.5993C19.0293 21.8098 20.3993 20.6498 20.6393 19.2398L21.9693 11.2798C22.1293 10.2998 21.6293 8.98985 20.8593 8.36985L13.9293 2.82985C12.8593 1.96985 11.1293 1.96985 10.0693 2.81985Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</button>
+    <button data-t="wishlists"><svg class="ni" viewBox="0 0 24 24" fill="none"><path class="ns nf" d="M12.62 20.8096C12.28 20.9296 11.72 20.9296 11.38 20.8096C8.48 19.8196 2 15.6896 2 8.68961C2 5.59961 4.49 3.09961 7.56 3.09961C9.38 3.09961 10.99 3.97961 12 5.33961C13.01 3.97961 14.63 3.09961 16.44 3.09961C19.51 3.09961 22 5.59961 22 8.68961C22 15.6896 15.52 19.8196 12.62 20.8096Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="ndot" id="wl-dot"></i>Wishlists</button>
+    <button data-t="x" class="mid"><div class="gbtn"><img src="assets/gif-01.gif" alt=""></div><span>Send Gifts</span></button>
+    <button data-t="x"><svg class="ni" viewBox="0 0 24 24" fill="none"><g clip-path="url(#nvclip)"><mask id="nvmask" fill="white"><path d="M0 7.38144C0 5.98086 1.33371 5.14258 2.57143 5.14258H21.4286C22.6663 5.14258 24 5.98086 24 7.38144V9.80886C24 10.8854 23.2114 11.6294 22.2857 11.9174V21.4283C22.2857 22.1103 22.0148 22.7643 21.5326 23.2466C21.0503 23.7288 20.3963 23.9997 19.7143 23.9997H4.28571C3.60373 23.9997 2.94968 23.7288 2.46744 23.2466C1.9852 22.7643 1.71429 22.1103 1.71429 21.4283V11.9157C0.788571 11.6294 0 10.8854 0 9.80886V7.38144Z"/></mask><path class="ns nf" d="M0 7.38144C0 5.98086 1.33371 5.14258 2.57143 5.14258H21.4286C22.6663 5.14258 24 5.98086 24 7.38144V9.80886C24 10.8854 23.2114 11.6294 22.2857 11.9174V21.4283C22.2857 22.1103 22.0148 22.7643 21.5326 23.2466C21.0503 23.7288 20.3963 23.9997 19.7143 23.9997H4.28571C3.60373 23.9997 2.94968 23.7288 2.46744 23.2466C1.9852 22.7643 1.71429 22.1103 1.71429 21.4283V11.9157C0.788571 11.6294 0 10.8854 0 9.80886V7.38144Z" stroke-width="2" mask="url(#nvmask)"/><path class="nx" d="M6.20799 1.47129C6.29838 1.32844 6.41605 1.20481 6.55427 1.10749C6.69249 1.01017 6.84855 0.941062 7.01351 0.904121C7.17847 0.86718 7.34909 0.863132 7.51562 0.89221C7.68215 0.921287 7.84131 0.982918 7.98399 1.07358L12.0006 3.621L16.0188 1.07358C16.3069 0.891031 16.6556 0.830381 16.9884 0.904966C17.3211 0.979552 17.6106 1.18327 17.7931 1.47129C17.9757 1.75932 18.0363 2.10806 17.9617 2.4408C17.8872 2.77355 17.6834 3.06303 17.3954 3.24558L13.072 5.98672V11.9181H22.2863V14.061H13.072V24.0004H10.9291V14.0627H1.71484V11.9199H10.9291V5.98672L6.6057 3.24386C6.31862 3.06135 6.11557 2.77251 6.04103 2.44059C5.96648 2.10868 6.02652 1.76075 6.20799 1.473V1.47129Z" fill-rule="evenodd" clip-rule="evenodd"/></g><defs><clipPath id="nvclip"><rect width="24" height="24" fill="white"/></clipPath></defs></svg>Gifts Box</button>
+    <button data-t="x"><img class="av" src="assets/png-01.png" alt="">Profile</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+  <div class="pg" id="pg"><div class="pgs" id="pgs"></div><div class="pgf"><div class="pgp"><b id="pg-p"></b><span class="sd"><svg width="13" height="13" viewBox="0 0 24 24" fill="#3B4BD8"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>Same Day</span></div><div class="pgfr"><div class="pqty"><button onclick="pgQ(-1)" aria-label="Less">−</button><b id="pg-q">1</b><button class="plus" onclick="pgQ(1)" aria-label="More">+</button></div><button class="pbtn" onclick="toast(WNOTE)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="m3 11 18-8-6 18-3.500-7.500L3 11Zm8.500 2.500L21 3" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg> Send Gift</button></div></div></div><div class="pv" id="pv"><div class="pvb"><span>Preview</span><p>This is how friends see your wishlist</p><button onclick="closePreview()">Exit</button></div><div class="pvs" id="pvs"></div><div class="pvf"><button class="pbtn" disabled>Send A Gift</button></div></div><div class="scrim" id="scrim" onclick="closeSheet()"></div>
+
+  <!-- CREATE -->
+  <div class="sheet" id="s-create">
+    <button class="circ r" onclick="closeSheet()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+    <div class="sh-t" id="cr-title">Create Wishlist</div>
+    <div class="sh-b">
+      <label class="fl">Wishlist Name</label>
+      <div class="fld" id="f-name"><input id="in-name" maxlength="50" placeholder="Enter Name Of Your Wishlist" autocomplete="off"></div>
+      <div class="cnt" id="c-name">0 /50 characters</div>
+      <label class="fl">Occasion<small>(Optional)</small></label>
+      <button class="fld" id="f-occ" onclick="openSheet('occasion')"><span class="ph" id="v-occ">Select Occasion</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <label class="fl">Date<small>(Optional)</small></label>
+      <button class="fld" id="f-date" onclick="openSheet('date')"><span class="ph" id="v-date">Pick A Date</span><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#555"/><path d="M12 6.500V12l3.500 2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+      <div id="g-note"><label class="fl">A Note For Friends<small>(Optional)</small></label>
+      <textarea class="fld" id="in-note" maxlength="100" placeholder="A few things I’d love. Thanks for celebrating with me!"></textarea>
+      <div class="cnt" id="c-note" style="margin-bottom:6px">0 /100 characters</div></div>
+    </div>
+    <div class="sh-f"><button class="pbtn" id="b-create" onclick="createWishlist()" disabled>Create</button></div>
+  </div>
+
+  <!-- OCCASION -->
+  <div class="sheet" id="s-occasion" style="height:calc(100% - 60px)">
+    <button class="circ l" onclick="openSheet('create')" aria-label="Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="sh-t" style="padding-top:22px">Select Occasion</div>
+    <div class="sh-b">
+      <div class="occ-s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input id="occ-q" placeholder="Search occasion" oninput="renderOcc()"></div>
+      <div class="ogrid" id="ogrid"></div>
+    </div>
+  </div>
+
+  <!-- DATE -->
+  <div class="sheet dsh" id="s-date">
+    <button class="circ l" onclick="openSheet('create')" aria-label="Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="sh-t">Pick A Date For Your Wishlist</div>
+    <div class="sh-b" style="padding:0 10px">
+      <div class="mrow"><span id="mlabel"></span><div class="arr"><button onclick="moveMonth(-1)" aria-label="Previous month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button onclick="moveMonth(1)" aria-label="Next month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+      <div class="wd"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div>
+      <div class="days" id="days"></div>
+      <div class="trow"><span>Time</span><input type="time" class="chip" id="in-time" value="09:41"></div>
+    </div>
+    <div class="sh-f"><button class="pbtn" id="b-date" onclick="saveDate()" disabled>Save Date</button></div>
+  </div>
+
+  <!-- CHANGE WISHLIST -->
+  <div class="sheet" id="s-pick">
+    <button class="circ r" onclick="closeSheet()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+    <div class="sh-t">Save to Wishlist</div>
+    <div class="sh-b" id="pk-list" style="padding-bottom:8px"></div>
+    <div class="sh-f"><button class="pbtn" onclick="newFromPicker()">+ Create New Wishlist</button></div>
+  </div>
+
+  <!-- CONFIRM GIFT -->
+  <div class="sheet" id="s-confirm">
+    <button class="circ r" onclick="closeSheet()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+    <div class="sh-t">Confirm Gift</div>
+    <div class="sh-b">
+      <div class="cfc"><img src="assets/png-12.png" alt=""><div class="r"><span id="cf-name">Premium Flower Bouquet</span><b id="cf-price">₵280</b></div></div>
+      <div class="cfl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg><span id="cf-url"></span><button onclick="closeSheet();document.getElementById('aw-link').focus()" aria-label="Edit link"><svg width="18" height="18" viewBox="0 0 24 24" fill="#555"><path d="m4 16.500-.5 4 4-.5L19 8.500 15.500 5 4 16.500ZM17 3.500l3.500 3.500 1-1a2.500 2.500 0 0 0-3.500-3.500l-1 1Z"/></svg></button></div>
+    </div>
+    <div class="sh-f" style="padding-top:14px"><button class="pbtn" onclick="confirmGift()">Confirm</button></div>
+  </div>
+
+  <!-- OPTIONS MENU -->
+  <div class="sheet" id="s-menu" style="padding:10px 0 14px">
+    <div id="menu-list"></div>
+  </div>
+
+  <!-- SHARE -->
+  <div class="sheet" id="s-share">
+    <button class="circ r" onclick="closeSheet()" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+    <div class="sh-t" style="padding-bottom:6px">Share Your Wishlist</div>
+    <p class="shs">Let friends, family, and loved ones know exactly what you’d love to receive.</p>
+    <div class="sh-b" style="padding-bottom:6px">
+      <div class="qrc"><div class="qrb"><img src="assets/png-13.png" alt="QR code"><span id="sh-url"></span></div></div>
+      <div class="shb"><button class="pbtn" onclick="doShare()"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.500" r="3"/><circle cx="18" cy="18.500" r="3"/><path d="m8 11 8-4.500M8 13l8 4.500" stroke="#fff" stroke-width="1.600"/></svg>Share</button><button class="g2b" id="sh-copy" onclick="doCopy()"><svg width="18" height="18" viewBox="0 0 24 24" fill="#555"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M5 16V7a3 3 0 0 1 3-3h9" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/></svg><span>Copy</span></button></div>
+      <button class="g2b wab" onclick="doWhatsApp()"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M12 5.500a6.500 6.500 0 0 0-5.500 9.900L5.500 18.500l3.200-1A6.500 6.500 0 1 0 12 5.500Z" fill="none" stroke="#fff" stroke-width="1.600"/><path d="M9.800 9.300c.3 2 1.800 3.600 4 4.500l1-1-1.500-.8-.7.600c-.8-.4-1.500-1.100-1.800-1.900l.6-.7-.8-1.500Z" fill="#fff"/></svg>WhatsApp</button>
+      <div class="tgc" id="sh-tg"></div>
+    </div>
+  </div>
+
+  <!-- KEYBOARD -->
+  <div class="kbd" id="kbd"></div>
+</div></div>

@@ -1,0 +1,6 @@
+import { createRoot } from 'react-dom/client'
+import './styles/legacy.css'
+import App from './App.jsx'
+
+// No StrictMode on purpose: the legacy script must run exactly once.
+createRoot(document.getElementById('root')).render(<App />)
