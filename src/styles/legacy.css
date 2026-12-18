@@ -63,7 +63,7 @@ h2.sec{font-size:19px;font-weight:500;margin:26px 16px 12px;letter-spacing:-.01e
 .card .by{font-size:12.5px;color:#666;margin:10px 0 4px}.card .by b{font-weight:500;color:#222}
 .card .nm{font-size:16px;font-weight:500;line-height:1.25;margin-bottom:6px;min-height:40px}
 .card .pr{font-size:14px;display:flex;gap:6px;align-items:center}
-.card .pr b{color:#8A0F7C;font-weight:500}.card .pr em{font-style:normal;color:#2A3BE0}
+.card .pr b{color:#000;font-weight:500}.card .pr em{font-style:normal;color:#2A3BE0}
 .heart{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;transition:transform .2s}
 .heart:active{transform:scale(.88)}
 .heart svg{width:20px;height:20px;fill:transparent;stroke:#8A0F7C;stroke-width:2;transition:.2s}
@@ -364,8 +364,8 @@ textarea.fld{height:80px;padding:12px 14px;resize:none;align-items:flex-start;di
 .pby{font-size:11px;color:rgba(0,0,0,.4);font-weight:400;line-height:1.3}
 .pby .f2{color:rgba(0,0,0,.7)}.pby .f3{color:rgba(0,0,0,.7);font-size:12px}
 .pby .f1.solo{color:rgba(0,0,0,.4)}
-.pnm{font-size:14px;font-weight:500;color:#000;line-height:1.3}
-.ppr{display:flex;align-items:center;gap:6px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;line-height:1.3}
+.pnm{font-size:14px;font-weight:100;color:#000;line-height:1.3}
+.ppr{display:flex;align-items:center;gap:6px;font-family:'Helvetica Neue',sans-serif;line-height:1.3}
 .ppr .pp{font-size:13px;font-weight:500;color:#64002F}
 .ppr .dt{width:2px;height:2px;border-radius:50%;background:#D9D9D9;display:block;flex-shrink:0}
 .ppr .pr8{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:500;color:rgba(0,0,0,.6)}
@@ -805,3 +805,15 @@ html,body{overflow-x:hidden;overscroll-behavior-x:none}
 .cats{display:flex;gap:12px;justify-content:space-between;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:0 14px;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .cats::-webkit-scrollbar{display:none}
 .cat{flex:0 0 auto;padding-left:8px;padding-right:8px}
+
+/* weights: product name Light (300), section titles Medium */
+.pnm{font-weight:300}
+h2.sec{font-weight:500}
+
+/* reminder card: title / date / Ask Gifty hierarchy */
+.rcard .t1{font-size:17px;line-height:22px;font-weight:600;color:#111;letter-spacing:-.01em}
+.rcard .t2{font-size:14px;line-height:18px;font-weight:400;color:#4a4a54;margin-top:2px}
+.rcard .ask{font-size:15px;line-height:20px;font-weight:600;margin-top:6px}
+.rcard .rdate .m,.rcard .rdate .n{font-weight:600}
+.pnm{font-weight:500}
+.rcard .t1{font-weight:500}
