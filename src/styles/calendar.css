@@ -1,0 +1,1032 @@
+#calendar {
+  --sky: #f6f5ff;
+  --glow: #dedfff;
+  --tide: #c1c3f9;
+  --accent: #58439e;
+  background: var(--sky);
+  color: #24132f;
+}
+#calendar:has([data-theme='Birthday']) {
+  --scene: url('/assets/calendar/sky.png');
+
+  --sky: #e8f7ff;
+  --glow: #c7e9ff;
+  --tide: #acdafe;
+  --accent: #96008a;
+}
+#calendar:has([data-theme='Marriage']) {
+  --scene: url('/assets/calendar/marriage.jpg');
+  --sky: #fffaf0;
+  --glow: #ffeac6;
+  --tide: #f3cf98;
+  --accent: #895311;
+}
+#calendar:has([data-theme='Romantic'], [data-theme='Anniversary']) {
+  --scene: url('/assets/calendar/romantic.jpg');
+  --sky: #fff4f6;
+  --glow: #ffd9e0;
+  --tide: #ffa6be;
+  --accent: #ac244f;
+}
+#calendar:has([data-theme='Work']) {
+  --scene: url('/assets/calendar/work.jpg');
+  --sky: #f1f8ff;
+  --glow: #d6ecff;
+  --tide: #a2c5fc;
+  --accent: #2452a2;
+}
+#calendar:has([data-theme='Graduation']) {
+  --scene: url('/assets/calendar/graduation.jpg');
+  --sky: #fff6eb;
+  --glow: #cbf5ed;
+  --tide: #91ded5;
+  --accent: #006a60;
+}
+.gc-bar,
+.gc-hero {
+  --p: var(--accent);
+}
+.gc-landscape {
+  position: absolute;
+  inset: -2%;
+  z-index: -3;
+  background: var(--scene, none) center var(--horizon, 46%) / cover no-repeat;
+  isolation: isolate;
+}
+.gc-scenery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--sky), var(--glow) 50%, var(--tide));
+}
+.gc-scenery .gc-landscape {
+  bottom: auto;
+  height: 410px;
+}
+.gc-scenery .gc-waves {
+  top: 170px;
+  height: 230px;
+}
+.gc-bar {
+  position: relative;
+  z-index: 1;
+}
+.gc-bar::before {
+  content: '';
+  position: absolute;
+  inset: -80px 0 0;
+  z-index: -1;
+
+  backdrop-filter: blur(5px) saturate(1.12);
+  mask-image: linear-gradient(black 45%, transparent 100%);
+}
+.gc-bar button.gc-today {
+  background: #ffffffb3;
+  backdrop-filter: blur(8px);
+  color: #702fdb;
+  height: 28px;
+  border-radius: 24px;
+  font-weight: 500;
+}
+#calendar:has(.gc-hero[data-month='true']) .gc-scenery::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(5px);
+  background: color-mix(in srgb, var(--sky) 78%, transparent);
+}
+#calendar .gc-summary p {
+  color: #34283c;
+  font-weight: 500;
+}
+/* Frost the scene itself, keeping the summary completely transparent. */
+#calendar:has(.gc-hero[data-month='false']) .gc-scenery::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 360px;
+  backdrop-filter: blur(7px) saturate(1.08);
+  mask-image: radial-gradient(
+    ellipse 60% 31% at 50% 64%,
+    black 46%,
+    transparent 100%
+  );
+}
+#calendar:has([data-theme='Birthday']) .gc-landscape {
+  height: auto;
+  aspect-ratio: 1;
+  top: clamp(-43px, -4.5vh, -24px);
+  background-size: 100% 100%;
+  animation: gc-clouds 17s ease-in-out infinite alternate;
+}
+#calendar:has([data-theme='Birthday']) .gc-waves {
+  display: none;
+}
+/* Both masks follow the square Figma sky asset, including its rigging and ribbons. */
+#calendar:has([data-theme='Birthday']) .gc-landscape::before,
+#calendar:has([data-theme='Birthday']) .gc-landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+}
+.gc-landscape::before {
+  mask-image:
+    radial-gradient(ellipse 16% 14% at 12% 29%, black 80%, transparent),
+    radial-gradient(ellipse 13% 15% at 17% 40%, black 79%, transparent);
+  transform-origin: 12% 26%;
+  animation: gc-gift 5.8s ease-in-out infinite alternate;
+}
+.gc-landscape::after {
+  mask-image: radial-gradient(
+    ellipse 10% 10% at 90% 42%,
+    black 82%,
+    transparent
+  );
+  transform-origin: 91% 39%;
+  animation: gc-gift 4.4s -2s ease-in-out infinite alternate-reverse;
+}
+@keyframes gc-clouds {
+  from {
+    transform: translateX(-0.75%) scale(1.005);
+  }
+  to {
+    transform: translateX(0.75%) scale(1.029);
+  }
+}
+@keyframes gc-gift {
+  0% {
+    transform: translateY(-1%) rotate(-2deg);
+  }
+  48% {
+    transform: translate(0.3%, 0.12%) rotate(1deg);
+  }
+  100% {
+    transform: translateY(1.15%) rotate(2.4deg);
+  }
+}
+.gc-actions button {
+  box-shadow: 0 2px 8px #24132f22;
+}
+.gc-waves {
+  opacity: 0.25;
+}
+.gc-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 60%;
+  pointer-events: none;
+  z-index: -1;
+}
+.gc-waves path:first-child {
+  fill: #ffffff38;
+  animation: gc-drift 19s linear infinite;
+}
+.gc-waves path:last-child {
+  fill: var(--tide);
+  opacity: 0.52;
+  animation: gc-drift 14s linear infinite reverse;
+}
+@keyframes gc-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Keep the light and cloud masks registered to each square photograph. */
+.gc-scenery:is(
+    [data-scene='Work'],
+    [data-scene='Graduation'],
+    [data-scene='Romantic'],
+    [data-scene='Marriage']
+  )
+  .gc-landscape {
+  height: auto;
+  aspect-ratio: 1;
+  min-width: 380px;
+  left: 50%;
+  width: 104%;
+  transform: translateX(-50%);
+  top: -18px;
+}
+.gc-scenery[data-scene='Romantic'] .gc-landscape {
+  top: -39px;
+}
+.gc-scenery:is(
+    [data-scene='Work'],
+    [data-scene='Graduation'],
+    [data-scene='Romantic'],
+    [data-scene='Marriage']
+  )
+  .gc-waves {
+  display: none;
+}
+.gc-air,
+.gc-light,
+.gc-reflections {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.gc-air {
+  background: inherit;
+  animation: gc-wind 21s ease-in-out infinite alternate;
+}
+@keyframes gc-wind {
+  from {
+    transform: translateX(-2%);
+  }
+  to {
+    transform: translateX(4%);
+  }
+}
+.gc-light {
+  mix-blend-mode: screen;
+  transform-origin: var(--sun);
+  animation: gc-sunlight 9s ease-in-out infinite alternate;
+}
+@keyframes gc-sunlight {
+  from {
+    opacity: 0.24;
+    transform: scale(0.87);
+  }
+  to {
+    opacity: 0.89;
+    transform: scale(1.12);
+  }
+}
+[data-scene='Work'] .gc-air {
+  mask-image:
+    linear-gradient(90deg, transparent 14%, black 25% 77%, transparent 87%),
+    linear-gradient(black 40%, transparent 55%);
+  mask-composite: intersect;
+  animation-duration: 26s;
+}
+[data-scene='Work'] .gc-light {
+  --sun: 46% 71%;
+  background:
+    radial-gradient(ellipse 46% 35% at var(--sun), #ffba55aa, transparent),
+    radial-gradient(ellipse 26% 18% at 25% 14%, #ffb45c80, transparent);
+}
+[data-scene='Work'] .gc-reflections {
+  background:
+    radial-gradient(ellipse 1.5% 7% at 85% 64%, #fff3be, transparent),
+    radial-gradient(ellipse 1.2% 6% at 8% 42%, #ffdf98, transparent);
+  animation: gc-glint 9s ease-in-out infinite;
+}
+@keyframes gc-glint {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+  45% {
+    opacity: 0.95;
+  }
+  72% {
+    opacity: 0.28;
+  }
+}
+[data-scene='Graduation'] .gc-air {
+  mask-image:
+    linear-gradient(black 11%, transparent 18%),
+    radial-gradient(ellipse 40% 17% at 55% 72%, black 50%, transparent),
+    radial-gradient(ellipse 14% 7% at 82% 69%, black, transparent);
+  animation-duration: 18s;
+}
+[data-scene='Graduation'] .gc-light {
+  --sun: 83% 20%;
+  background: radial-gradient(
+    circle at var(--sun),
+    #fff9b9 1%,
+    #ffc04ea1 9%,
+    transparent 23%
+  );
+}
+[data-scene='Graduation'] .gc-reflections {
+  transform-origin: 83% 20%;
+  background: conic-gradient(
+    from 180deg at 83% 20%,
+    transparent 18deg,
+    #ffedb273 22deg,
+    transparent 27deg,
+    #fff5c080 35deg,
+    transparent 39deg,
+    #ffe5a282 50deg,
+    transparent 56deg,
+    #fff5c050 60deg,
+    transparent 66deg
+  );
+  mask-image: radial-gradient(circle at 83% 20%, black, transparent 46%);
+  animation: gc-rays 13s ease-in-out infinite alternate;
+}
+@keyframes gc-rays {
+  from {
+    opacity: 0.25;
+    transform: rotate(-3deg);
+  }
+  to {
+    opacity: 0.95;
+    transform: rotate(3deg);
+  }
+}
+[data-scene='Romantic'] .gc-air {
+  mask-image:
+    radial-gradient(ellipse 21% 15% at 54% 10%, black 40%, transparent),
+    radial-gradient(ellipse 32% 14% at 64% 59%, black 45%, transparent);
+}
+[data-scene='Romantic'] .gc-light {
+  --sun: 11% 57.5%;
+  background: radial-gradient(
+    circle at var(--sun),
+    #fffec8 1%,
+    #ffc754a6 8%,
+    transparent 22%
+  );
+  animation-duration: 7s;
+}
+[data-scene='Romantic'] .gc-reflections {
+  background: inherit;
+  mask-image:
+    linear-gradient(transparent 75%, black 80% 90%, transparent 96%),
+    linear-gradient(90deg, transparent 9%, black 25% 85%, transparent 92%);
+  mask-composite: intersect;
+  transform-origin: center 76%;
+  animation: gc-surf 4.6s ease-in-out infinite;
+}
+[data-scene='Romantic'] .gc-reflections::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    178deg,
+    transparent 0 5px,
+    #fff1c8aa 6px,
+    transparent 7px 10px
+  );
+  mask-image: radial-gradient(ellipse 16% 15% at 15% 84%, black, transparent);
+  animation: gc-glint 2.3s ease-in-out infinite;
+}
+@keyframes gc-surf {
+  0%,
+  100% {
+    transform: scaleY(0.97);
+  }
+  52% {
+    transform: scaleY(1.09) translateX(-0.45%);
+  }
+}
+[data-scene='Marriage'] .gc-air {
+  mask-image: radial-gradient(ellipse 24% 46% at 50% 41%, black, transparent);
+  animation-duration: 14s;
+}
+[data-scene='Marriage'] .gc-light {
+  --sun: 46% 9%;
+  background:
+    radial-gradient(ellipse at var(--sun), #ffe4a979, transparent 53%),
+    radial-gradient(circle at 14% 34%, #fff2b687, transparent 26%),
+    radial-gradient(circle at 83% 57%, #ffdf956b, transparent 25%);
+}
+[data-scene='Marriage'] .gc-reflections {
+  background:
+    radial-gradient(circle at 28% 14%, #fff9dc, transparent 2%),
+    radial-gradient(circle at 69% 32%, #fffde6, transparent 3%),
+    radial-gradient(circle at 18% 59%, #fffce1, transparent 2%);
+  animation: gc-glint 6s -2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  #calendar .gc-scenery *,
+  #calendar .gc-scenery *::before,
+  #calendar .gc-scenery *::after {
+    animation: none;
+  }
+}
+.gc-bar {
+  flex: none;
+  padding: 0 14px 4px;
+}
+.gc-add {
+  position: absolute;
+  bottom: calc(108px + env(safe-area-inset-bottom));
+  right: 18px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--p);
+  border: 1px solid white;
+  box-shadow: 0 2px 6px #8e184744;
+  z-index: 2;
+}
+.gc-add:active {
+  transform: scale(0.95);
+}
+.gc-scroll {
+  container-type: size;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+.gc-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: 1px 14px 24px;
+  text-align: center;
+}
+.gc-bar,
+.gc-bar div,
+.gc-row,
+.gc-actions,
+.gc-event,
+.gc-body small {
+  display: flex;
+  align-items: center;
+}
+.gc-bar {
+  justify-content: space-between;
+}
+.gc-bar button {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  min-width: 32px;
+  font-weight: 600;
+  font-size: 19px;
+}
+.gc-bar .gc-today,
+.gc-bar > button:last-child {
+  width: 56px;
+  font-size: 14px;
+  color: var(--p);
+}
+.gc-bar div button:last-child {
+  transform: rotate(180deg);
+}
+.gc-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 14px -4px 0;
+  row-gap: 5px;
+  justify-items: center;
+  touch-action: pan-y;
+}
+.gc-week small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #443749;
+  letter-spacing: 0.025em;
+}
+.gc-week button {
+  position: relative;
+  width: min(41px, 95%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 500;
+}
+.gc-week button[aria-current] {
+  color: var(--p);
+  font-weight: 700;
+}
+.gc-week button[aria-pressed='true'] {
+  background: white;
+  color: var(--p);
+  box-shadow: 0 3px 10px #9d1a8510;
+  font-weight: 700;
+}
+.gc-week i {
+  width: 5px;
+  height: 5px;
+  background: #f50087;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 3px;
+  left: calc(50% - 2.5px);
+}
+.gc-muted {
+  opacity: 0.68;
+}
+.gc-summary {
+  padding: 22px 0 0;
+  overflow-wrap: anywhere;
+}
+.gc-face {
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+  background: #f3fbf4;
+  color: #1baf53;
+  border-radius: 50%;
+  width: 47px;
+  height: 47px;
+  flex: none;
+  font-size: 17px;
+  font-weight: 500;
+}
+.gc-summary .gc-face {
+  background: var(--sky);
+  color: var(--accent);
+  width: 47px;
+  height: 47px;
+  margin: 0 auto 11px;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px #8f14761a;
+}
+#calendar h1 {
+  text-wrap: balance;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  margin: 0;
+}
+#calendar p {
+  font-size: 15px;
+  margin: 7px 0;
+  color: #614063;
+}
+.gc-actions {
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.gc-actions button,
+.gc-primary {
+  border-radius: 24px;
+  padding: 12px 19px;
+  color: white;
+  background: var(--p);
+  font-size: 15px;
+  font-weight: 600;
+}
+.gc-actions button + button {
+  background: #ffffffed;
+  color: var(--p);
+}
+.gc-body {
+  padding: 0 16px;
+  background: white;
+  border-radius: 32px 32px 0 0;
+  position: relative;
+  box-shadow: 0 -2px 32px #0c0c0d08;
+}
+#calendar h2 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #120f15;
+}
+button.gc-event {
+  padding: 4.75px 6px;
+  width: 100%;
+  min-height: 69px;
+  border-radius: 16px;
+  border: 1px solid #0000000d;
+  background: white;
+  box-shadow: 0 1px 4px #0c0c0d0d;
+  gap: 12px;
+  text-align: left;
+  overflow: hidden;
+}
+.gc-event + .gc-event {
+  margin-top: 15px;
+}
+.gc-event:active {
+  background: #fff9fd;
+}
+.gc-date {
+  flex: none;
+  width: 48px;
+  height: 57.5px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #000b;
+  line-height: 36.5px;
+  box-shadow: 0 1px 4px #0c0c0d0d;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+.gc-divider {
+  width: 0;
+  display: grid;
+  place-content: center;
+}
+.gc-divider img {
+  transform: rotate(90deg);
+}
+.gc-ama {
+  position: relative;
+  flex: none;
+  width: 47px;
+  height: 47px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.gc-ama img {
+  position: absolute;
+  height: 110.17%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  top: -8.47%;
+  left: calc(50% + 0.5px);
+  transform: translateX(-50%);
+}
+.gc-event-copy {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: 500;
+  color: black;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gc-body small {
+  color: #827e84;
+  font-size: 14px;
+  font-weight: 400;
+  gap: 4px;
+  margin-top: 5px;
+}
+.gc-body .gc-date small {
+  background: #ff0088;
+  color: white;
+  font-size: 10px;
+  line-height: 21px;
+  justify-content: center;
+  margin: 0;
+  font-weight: 500;
+}
+.gc-event-copy small {
+  margin: 0;
+  color: #0006;
+  line-height: 17px;
+}
+.gc-event-copy strong {
+  font-weight: 400;
+  color: #000c;
+}
+.gc-symbol {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.gc-symbol img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gc-symbol:is([data-kind='Anniversary'], [data-kind='Romantic']) img {
+  width: 698.18%;
+  height: 465.45%;
+  left: -125.45%;
+  top: -10.91%;
+}
+.gc-symbol[data-kind='Graduation'] img {
+  width: 738.54%;
+  height: 493.5%;
+  left: -15.35%;
+  top: -137.88%;
+}
+.gc-manage {
+  color: var(--p);
+  margin-top: 7px;
+  text-decoration: underline;
+  font-size: 14px;
+}
+.gc-history {
+  min-height: 100cqh;
+  padding-bottom: calc(174px + env(safe-area-inset-bottom));
+  color: #000;
+}
+.gc-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  margin: 0 -16px;
+  padding: 12px 16px 15px;
+  border-radius: 32px 32px 0 0;
+}
+.gc-filters {
+  display: flex;
+
+  padding: 3px;
+  border-radius: 26px;
+  background: #f9f9f9;
+}
+.gc-filters button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex: 1;
+  height: 37px;
+  font-size: 16px;
+  color: #797979;
+  border-radius: 24px;
+}
+.gc-filters button:first-child {
+  flex: 1.25;
+  white-space: nowrap;
+}
+.gc-filters span {
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 20px;
+  width: 20px;
+  background: #e4e4e4;
+  font-weight: 600;
+}
+.gc-filters [aria-pressed='true'] {
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 1px 5px #0002;
+}
+.gc-filters [aria-pressed='true'] span {
+  background: var(--p);
+  color: white;
+}
+.gc-group {
+  background: #f9f9f9;
+  border-radius: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 1px 6px #00000009;
+}
+.gc-group h3 {
+  padding: 16px 16px 12px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #494949;
+  font-weight: 400;
+}
+.gc-group > div {
+  background: white;
+  padding: 5px 16px;
+  border-radius: 20px;
+  border-top: 1px solid #eee;
+}
+.gc-row {
+  width: 100%;
+  text-align: left;
+  gap: 12px;
+  min-height: 59px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.gc-row b {
+  margin-left: auto;
+  font-weight: 550;
+}
+.gc-person {
+  position: relative;
+}
+.gc-person i {
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  border: 2px solid white;
+  position: absolute;
+  right: -3px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 5px #0002;
+}
+.gc-Sent {
+  background: #078aff;
+}
+.gc-Received {
+  background: #1fc853;
+}
+#calendar:has(.gc-overlay) {
+  z-index: 41;
+}
+.gc-overlay {
+  z-index: 3;
+  position: absolute;
+  inset: 0;
+  background: #18051d55;
+  display: flex;
+  align-items: flex-end;
+}
+.gc-overlay section {
+  position: relative;
+  width: 100%;
+  background: white;
+  border-radius: 30px 30px 0 0;
+  padding: 26px 22px calc(38px + env(safe-area-inset-bottom));
+  max-height: 84%;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.gc-overlay h2 {
+  margin: 0 35px 20px 0;
+  overflow-wrap: anywhere;
+}
+.gc-close {
+  position: absolute;
+  right: 18px;
+  top: 20px;
+  background: #f6f4f6;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 23px;
+}
+.gc-overlay label {
+  display: block;
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.gc-overlay :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  border: 1px solid #ded9df;
+  border-radius: 14px;
+  padding: 12px;
+  background: white;
+  font-size: 16px;
+  margin-top: 6px;
+  min-width: 0;
+}
+.gc-overlay textarea {
+  height: 112px;
+  resize: none;
+}
+.gc-primary {
+  margin-top: 20px;
+  width: 100%;
+  min-height: 48px;
+}
+.gc-row > img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+@media (max-width: 365px) {
+  .gc-filters button {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .gc-actions button {
+    padding: 11px 13px;
+  }
+}
+
+.gc-sticky::before {
+  content: '';
+  display: block;
+  height: 5px;
+  width: 67px;
+  margin: 0 auto 15px;
+  background: #0001;
+  border-radius: 6px;
+}
+.gc-period h3 {
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 17px;
+  color: #4b4b4b;
+  margin-bottom: 15px;
+}
+.gc-period + .gc-period {
+  margin-top: 24px;
+}
+.gc-period[data-today='true'] .gc-date small {
+  background: #690034;
+}
+.gc-actions {
+  margin-top: 12px;
+}
+.gc-actions button {
+  padding: 8px 24px;
+  font-size: 16px;
+  line-height: 19px;
+  background: #96008a;
+}
+.gc-wish-link {
+  color: var(--p);
+  font-weight: 550;
+  padding: 4px 0 12px;
+}
+.gc-summary p img {
+  width: 18px;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+
+.gc-filters button:first-child {
+  flex: 1;
+}
+.gc-scroll {
+  background: transparent;
+}
+.gc-history {
+  margin-top: 0;
+}
+.gc-picker {
+  position: relative;
+  flex: none;
+  z-index: 2;
+}
+.gc-bar .gc-picker .gc-today {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  width: auto;
+  padding: 0 10px;
+}
+.gc-today i {
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.gc-today[aria-expanded='true'] i {
+  transform: translateY(1px) rotate(225deg);
+}
+.gc-options {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  display: grid;
+  width: 158px;
+  padding: 5px;
+  background: #fffffff2;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 6px 24px #28163926;
+  border-radius: 18px;
+}
+.gc-bar .gc-options button {
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  height: 42px;
+  border-radius: 13px;
+}
+.gc-options [aria-pressed='true'] {
+  background: #f4eaf9;
+  color: #880481;
+}
+.gc-options button:hover {
+  background: #f6f1f7;
+}
+.gc-bar:has(.gc-options) {
+  z-index: 4;
+}
+.gc-bar > div {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.gc-bar:has(.gc-picker .gc-today) > div button:nth-child(2) {
+  font-size: 17px;
+}
+.gc-faces {
+  display: flex;
+  justify-content: center;
+  padding-left: 10px;
+}
+.gc-faces .gc-face {
+  margin: 0 0 11px -10px;
+}
+@media (max-width: 390px) {
+  .gc-bar > div {
+    position: static;
+    transform: none;
+  }
+  .gc-bar > button:last-child {
+    width: 30px;
+  }
+  .gc-bar .gc-picker .gc-today {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+  .gc-bar:has(.gc-picker .gc-today) > div button:nth-child(2) {
+    font-size: 15px;
+  }
+  .gc-bar > div button {
+    min-width: 23px;
+  }
+}

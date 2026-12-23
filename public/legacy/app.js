@@ -145,10 +145,14 @@ const daysTo=l=>l.date?Math.max(0,Math.ceil((l.date-new Date().setHours(0,0,0,0)
 function toast(html,id,change){const t=$("toast");t.innerHTML=(id?(GIFTS[id].img?`<img src="${GIFTS[id].img}" alt="">`:`<span style="flex:0;font-size:24px">🎁</span>`):"")+`<span>${html}</span>`+(change?`<a onclick="openPicker('${id}')">Change</a>`:"");t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),4200)}
 
 /* ---- views ---- */
-function applyView(){["home","wishlists","detail","addwish"].forEach(id=>$(id).classList.toggle("hidden",id!==S.view));
+function applyView(){["home","wishlists","detail","addwish","calendar"].forEach(id=>$(id).classList.toggle("hidden",id!==S.view));
  $("nav").classList.toggle("hidden",S.view==="detail"||S.view==="addwish");
- document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===(S.view==="home"?"home":"wishlists")&&b.dataset.t!=="x"))}
-function setTab(t){S.view=t;applyView();if(t==="wishlists"){renderWL();mark(5)}}
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===(["detail","addwish"].includes(S.view)?"wishlists":S.view)&&b.dataset.t!=="x"))}
+function setTab(t){S.view=t;applyView();
+ if(t==="calendar") $("calendar").dispatchEvent(new CustomEvent("calendar-open",{detail:{
+   lists:S.lists, products:HOME_IDS.map(id=>({...GIFTS[id],id})), openProduct,openDetail
+ }}));
+ if(t==="wishlists"){renderWL();mark(5)}}
 function openDetail(i){S.detail=i;S.dtab="overview";S.wf="all";S.pf="all";S.view="detail";applyView();renderDetail();mark(6)}
 function backToList(){S.view="wishlists";applyView();renderWL()}
 function goBrowse(){setTab("home")}
@@ -388,7 +392,7 @@ const _ra4=resetAll;resetAll=function(){_ra4();initRem()};
 const BAG_ICONS=[
  /* picture frame */['<svg width="30" height="26" viewBox="0 0 30 26"><rect x="1" y="1" width="28" height="24" rx="3" fill="#E3B04B"/><rect x="4.500" y="4.500" width="21" height="17" rx="1.500" fill="#8FD0F5"/><path d="M4.500 21.500 12 12l5 6 3-3 5.500 6.500Z" fill="#4DAA57"/><circle cx="20.500" cy="9" r="2.200" fill="#FFE27A"/></svg>',"left:calc(66px*var(--k,1));top:calc(40px*var(--k,1))","-8deg","3.6s","0s"],
  /* suitcase */['<svg width="22" height="30" viewBox="0 0 22 30"><rect x="6" y="1" width="10" height="6" rx="2" fill="none" stroke="#E58AB5" stroke-width="2"/><rect x="1" y="6" width="20" height="19" rx="4" fill="#F4A9CB"/><path d="M7 6v19M15 6v19" stroke="#E58AB5" stroke-width="1.600"/><circle cx="6" cy="27.500" r="1.800" fill="#5B1870"/><circle cx="16" cy="27.500" r="1.800" fill="#5B1870"/></svg>',"left:calc(10px*var(--k,1));top:calc(88px*var(--k,1))","-4deg","4.2s","-1.2s"],
- /* watch */['<svg width="24" height="30" viewBox="0 0 24 30"><rect x="7" y="0" width="10" height="30" rx="3" fill="#3A3F4B"/><rect x="2" y="7" width="20" height="16" rx="5" fill="#222732"/><rect x="4" y="9" width="16" height="12" rx="3.500" fill="#0E1118"/><text x="12" y="18" font-size="7" text-anchor="middle" fill="#9FE6FF" font-family="Inter Tight,Arial" font-weight="500">9:41</text></svg>',"left:calc(46px*var(--k,1));top:calc(130px*var(--k,1))","10deg","3.9s","-0.6s"],
+ /* watch */['<svg width="24" height="30" viewBox="0 0 24 30"><rect x="7" y="0" width="10" height="30" rx="3" fill="#3A3F4B"/><rect x="2" y="7" width="20" height="16" rx="5" fill="#222732"/><rect x="4" y="9" width="16" height="12" rx="3.500" fill="#0E1118"/><text x="12" y="18" font-size="7" text-anchor="middle" fill="#9FE6FF" font-family="Inter Tight Variable,sans-serif" font-weight="500">9:41</text></svg>',"left:calc(46px*var(--k,1));top:calc(130px*var(--k,1))","10deg","3.9s","-0.6s"],
  /* cart with boxes */['<svg width="46" height="44" viewBox="0 0 46 44"><rect x="9" y="6" width="14" height="12" rx="1.500" fill="#F2A27A"/><rect x="20" y="2" width="14" height="16" rx="1.500" fill="#4E8DF5"/><rect x="27" y="9" width="13" height="10" rx="1.500" fill="#E8452C"/><path d="M2 14h6l4 15h24l4-12" fill="none" stroke="#C9CDD6" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22h26M14 27h22" stroke="#C9CDD6" stroke-width="1.600"/><circle cx="16" cy="37" r="2.800" fill="#B3B8C4"/><circle cx="33" cy="37" r="2.800" fill="#B3B8C4"/></svg>',"right:calc(2px*var(--k,1));top:calc(92px*var(--k,1))","4deg","4.4s","-2s"],
  /* phone */['<svg width="16" height="30" viewBox="0 0 16 30"><rect x="1" y="1" width="14" height="28" rx="4" fill="#2F7BFF"/><rect x="3" y="4" width="10" height="21" rx="2" fill="#BFD7FF"/><rect x="6" y="26" width="4" height="1.600" rx=".8" fill="#fff"/></svg>',"right:calc(30px*var(--k,1));top:calc(166px*var(--k,1))","18deg","3.3s","-0.9s"],
  /* small gift */['<svg width="24" height="26" viewBox="0 0 24 26"><rect x="2" y="10" width="20" height="14" rx="2.500" fill="#FBD9F3"/><rect x="1" y="7" width="22" height="5" rx="2" fill="#fff"/><path d="M12 7v17" stroke="#E5008B" stroke-width="3"/><path d="M12 7C8 1 3 3 5 6c1 1.500 7 1 7 1Zm0 0c4-6 9-4 7-1-1 1.500-7 1-7 1Z" fill="#E5008B"/></svg>',"right:calc(112px*var(--k,1));top:calc(30px*var(--k,1))","8deg","3.8s","-1.7s"]
@@ -500,17 +504,17 @@ const _toastU=toast;toast=function(html,id,change,undo){_toastU(html,id,change);
   setTimeout(step,d)}
  setTimeout(step,2200)})();
 
-const PGI={d:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#666"><path d="M5 4h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H11l-4 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>',r:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#666"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/></svg>',v:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#3a6fa0"><path d="M12 3a8 8 0 0 0-8 8v3h3v-4h10v4h3v-3a8 8 0 0 0-8-8ZM4 16h16v2a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/></svg>',x:'<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#777"/><path d="m8.500 8.500 7 7m0-7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'};
+function productIcon(name){return `<img src="assets/product/${name}.svg" alt="">`}
 let pgId=null;
 function openProduct(id){const g=GIFTS[id];if(!g||g.custom)return;pgId=id;
- const rows=[["d","Description","Make their special day unforgettable with fresh, hand-picked blooms, beautifully wrapped and delivered with care."],["r","How To Redeem","A customer service personnel will reach out to you to confirm the delivery details and schedule."],["v","Delivery","Gift codes are delivered instantly via SMS and email once the payment is confirmed."],["x","Returns & Cancellations","Gift codes can be exchanged for another item within 24 hours of purchase, subject to availability."]];
- $("pgs").innerHTML=`<div class="pgt" style="background:${g.bg}22"><button class="pgb" onclick="closeProduct()" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
- <div class="pgr"><button class="heart" id="pg-h" onclick="pgHeart()" aria-label="Wishlist">${HEART_SVG}</button><button aria-label="More"><svg width="18" height="18" viewBox="0 0 24 24" fill="#555"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
+ const rows=[["description","Description","Make their special day unforgettable with fresh, hand-picked blooms, beautifully wrapped and delivered with care."],["redeem","How To Redeem","A customer service personnel will reach out to you to confirm the delivery details and schedule."],["delivery","Delivery","Gift codes are delivered instantly via SMS and email once the payment is confirmed."],["returns","Returns & Cancellations","Gift codes can be exchanged for another item within 24 hours of purchase, subject to availability."]];
+ $("pgs").innerHTML=`<div class="pgt" style="background:${g.bg}22"><button class="pgb" onclick="closeProduct()" aria-label="Back">${productIcon('back')}</button>
+ <div class="pgr"><button class="heart" id="pg-h" onclick="pgHeart()" aria-label="Wishlist">${productIcon('heart')}${HEART_SVG}</button><button aria-label="More">${productIcon('more')}</button></div>
  <div class="pimgb">${g.img?`<img src="${g.img}" alt="">`:`<span class="em">🎁</span>`}</div><div class="pgc"><b>1</b> / 8</div></div>
  <div class="pgsh"><h1>${esc(g.name)}</h1><p class="ds">A stunning arrangement of fresh roses, lilies, and seasonal blooms. Handcrafted by our expert florists in <a>Read more</a></p>
- <div class="rt"><span>★ <b>${g.rate||4.6}</b></span><i></i><u>245 reviews</u></div><hr>
- <div class="pgst"><span class="lg">${esc((g.by||"B")[0])}</span><div><b>${esc(g.by||"Blush Bloom")}</b><small>Accra, Ghana</small></div><button class="vs" onclick="toast(WNOTE)">Visit Store <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#96008A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div><hr>
- ${rows.map(r=>`<button class="acr" onclick="this.classList.toggle('open');this.querySelector('.pl').textContent=this.classList.contains('open')?'−':'+'"><span class="ti">${PGI[r[0]]}</span><span class="tx"><b>${r[1]}</b><small>${r[2]}</small></span><span class="pl">+</span></button>`).join("")}
+ <div class="rt"><span>${productIcon('star')} <b>${g.rate||4.6}</b></span><i></i><u>245 reviews</u></div><hr>
+ <div class="pgst"><span class="lg">${esc((g.by||"B")[0])}</span><div><b>${esc(g.by||"Blush Bloom")}</b><small>Accra, Ghana</small></div><button class="vs" onclick="toast(WNOTE)">Visit Store</button></div><hr>
+ ${rows.map(r=>`<button class="acr" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.classList.toggle('open'))"><span class="ti">${productIcon(r[0])}</span><span class="tx"><b>${r[1]}</b><small>${r[2]}</small></span><span class="pl" aria-hidden="true">${productIcon('add')}</span></button>`).join("")}
  <div style="height:190px"></div></div>`;
  pgQty=1;$("pg-q").textContent=1;$("pg-p").textContent=g.price?"₵"+g.price:"";
  {const sd=document.querySelector(".pgp .sd");if(sd){if(g.tag){sd.style.display="";sd.lastChild.textContent=g.tag[1];sd.classList.toggle("inst",g.tag[0]==="inst")}else sd.style.display="none"}}$("pg").classList.add("on");$("pgs").scrollTop=0;syncPg()}
@@ -524,11 +528,12 @@ document.addEventListener("click",e=>{const c=e.target.closest(".pc[data-id],.wc
  b.addEventListener("scroll",()=>{const t=b.scrollTop,c=h.classList.contains("col");
   if(!c&&t>40&&b.scrollHeight-b.clientHeight>240)h.classList.add("col");
   else if(c&&t<6)h.classList.remove("col")},{passive:true})})();
-const MQ={get matches(){return (matchMedia('(pointer:coarse)').matches&&innerWidth<=820)||innerWidth<=430}};
+const forceFrame=new URLSearchParams(location.search).get('frame')==='iphone17';
+const MQ={get matches(){return !forceFrame && ((matchMedia('(pointer:coarse)').matches&&innerWidth<=820)||innerWidth<=430)}};
 function fit(){const r=document.documentElement,vv=window.visualViewport;
  const m=MQ.matches;r.classList.toggle('m',m);
  if(m){r.style.setProperty('--vh',(vv?vv.height:innerHeight)+'px');r.style.setProperty('--k',Math.min(1.4,Math.max(.8,innerWidth/390)))}
- else{r.style.setProperty('--k',1);const k=Math.min(1,(innerHeight-44)/844,(innerWidth-40)/390);r.style.setProperty('--s',Math.max(.25,k))}}
+ else{r.style.setProperty('--k',1);const k=Math.min(1,(innerHeight-48)/874,(innerWidth-48)/402);r.style.setProperty('--s',Math.max(.25,k))}}
 addEventListener('resize',fit);addEventListener('orientationchange',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 fit();
 resetAll();

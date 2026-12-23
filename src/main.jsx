@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter-tight'
 import { createRoot } from 'react-dom/client'
 import './styles/legacy.css'
 import App from './App.jsx'

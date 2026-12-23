@@ -1,0 +1,354 @@
+.gc-overlay.ao-overlay {
+  background: #0006;
+  backdrop-filter: blur(2px);
+  padding: 0 9px max(14px, env(safe-area-inset-bottom));
+  justify-content: center;
+}
+.ao-panel {
+  background: white;
+  border-radius: 34px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 88%;
+  padding: 0 13px 16px;
+  color: #000;
+  position: relative;
+}
+.ao-progress {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: none;
+}
+.ao-progress i {
+  height: 3px;
+  width: 45px;
+  background: #dedede;
+  border-radius: 8px;
+}
+.ao-progress .active {
+  background: #7136ff;
+}
+.ao-progress button {
+  position: absolute;
+  right: 10px;
+  top: 3px;
+  height: 36px;
+  width: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  color: #777;
+}
+.ao-progress button[aria-label='Back'] {
+  left: 10px;
+}
+#calendar .ao-panel h2 {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 7px 4px 12px;
+  color: #000;
+}
+#calendar .ao-step-0 {
+  height: 704px;
+  padding-bottom: 0;
+}
+#calendar .ao-step-0 h2 {
+  margin: 0 6px 7px;
+}
+#calendar .ao-step-0 p {
+  font-size: 14px;
+  color: #777;
+  margin: 0 6px 16px;
+}
+.ao-grid,
+.ao-people,
+.ao-reminders {
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.ao-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 14px;
+  padding: 4px 3px 24px;
+}
+.ao-grid:has([aria-pressed='true']) {
+  padding-bottom: 95px;
+}
+.ao-grid button {
+  height: 200px;
+  background: #f4f4f4;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px #0000000c;
+  border: 1px solid #00000008;
+  font-size: 14px;
+  text-align: left;
+  position: relative;
+  padding: 163px 9px 8px;
+}
+.ao-grid [aria-pressed='true'] {
+  border-color: #aa83ff;
+  background: #fff;
+}
+.ao-art {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  top: 21px;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 80px;
+}
+.ao-art img {
+  position: absolute;
+  object-fit: cover;
+  max-width: none;
+}
+.ao-art[data-kind='Birthday'] {
+  height: 123px;
+  top: 15px;
+}
+.ao-art[data-kind='Birthday'] img {
+  width: 100%;
+  height: 100%;
+}
+.ao-art[data-kind='Anniversary'] img,
+.ao-art[data-kind='Romantic'] img {
+  width: 698.18%;
+  height: 465.45%;
+  left: -125.45%;
+  top: -10.91%;
+}
+.ao-art[data-kind='Graduation'] img {
+  width: 738.54%;
+  height: 493.5%;
+  left: -15.35%;
+  top: -137.88%;
+}
+.ao-art img[src$='valentine.png'] {
+  width: 781.17%;
+  height: 536.13%;
+  left: -26.07%;
+  top: -403.66%;
+}
+.ao-art[data-kind='Work'] img {
+  width: 762.58%;
+  height: 513.24%;
+  left: -260.5%;
+  top: -143.39%;
+}
+.ao-art[data-kind='Marriage'] img {
+  width: 698.18%;
+  height: 465.45%;
+  left: -462.27%;
+  top: -10.91%;
+}
+.ao-grid .ao-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+.ao-check {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.ao-next {
+  background: var(--p);
+  color: white;
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 24px;
+  flex: none;
+  margin-top: 14px;
+}
+.ao-next:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.ao-step-0 .ao-next {
+  position: absolute;
+  inset: auto 13px 22px;
+  box-shadow: 0 0 18px white;
+}
+#calendar .ao-step-1 h2 {
+  max-width: 255px;
+  margin: 0 0 18px;
+}
+.ao-search {
+  position: relative;
+  margin-bottom: 14px;
+}
+.ao-search input {
+  margin: 0;
+  border-radius: 8px;
+  border-color: #cdd5e3;
+  padding: 10px 38px 10px 13px;
+  height: 44px;
+  font-weight: 400;
+}
+.ao-search input::placeholder {
+  color: #acb5c6;
+}
+.ao-search img {
+  position: absolute;
+  right: 13px;
+  top: 14px;
+}
+.ao-people {
+  margin: 0 -13px;
+  min-height: 64px;
+}
+.ao-people button,
+.ao-reminders button {
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 63px;
+  gap: 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  border-top: 1px solid #0001;
+}
+.ao-avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ao-people small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #777;
+  margin-top: 4px;
+}
+.ao-people [aria-pressed='true'],
+.ao-reminders [aria-pressed='true'] {
+  background: #f4f4f4;
+}
+.ao-wheels {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px -13px 14px;
+  min-height: 160px;
+  height: 195px;
+  mask-image: linear-gradient(transparent, black 40%, black 60%, transparent);
+}
+.ao-wheels:before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 16px) 0;
+  border-block: 1px solid #0001;
+  pointer-events: none;
+}
+.ao-wheel {
+  width: 60px;
+  overflow: auto;
+  height: 100%;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  color: #0006;
+  outline-offset: -3px;
+}
+.ao-wheel:first-child {
+  width: 128px;
+  text-align: right;
+}
+.ao-wheel:last-child {
+  width: 104px;
+  margin-right: 40px;
+}
+.ao-wheel:before,
+.ao-wheel:after {
+  content: '';
+  display: block;
+  height: calc(50% - 16px);
+}
+.ao-wheel div {
+  height: 32px;
+  line-height: 32px;
+  scroll-snap-align: center;
+  cursor: pointer;
+  font-size: 18px;
+}
+.ao-wheel:not(:first-child) {
+  text-align: center;
+}
+.ao-wheel [aria-selected='true'] {
+  color: #15171b;
+  font-size: 23px;
+  font-weight: 450;
+}
+.ao-reminders {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 2px;
+}
+.ao-reminders button {
+  justify-content: space-between;
+  border: 1px solid #0001;
+  border-radius: 22px;
+  min-height: 42px;
+  flex: none;
+}
+.ao-reminders [aria-pressed='true'] {
+  border-color: #ae89ff;
+}
+.ao-reminders .ao-custom {
+  border: 0;
+}
+.ao-custom[aria-expanded='true'] img {
+  transform: rotate(90deg);
+}
+.ao-reminders label {
+  margin: 0 12px 8px;
+}
+@media (max-height: 500px) {
+  .ao-panel {
+    max-height: 98%;
+  }
+  .ao-wheels {
+    min-height: 75px;
+    margin-block: 0;
+  }
+}
+.ao-avatar {
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.ao-avatar img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.ao-avatar b {
+  position: absolute;
+  color: #1baf53;
+  font-weight: 500;
+  font-size: 16px;
+}
