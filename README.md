@@ -32,3 +32,12 @@ The prototype currently runs through `LegacyPrototype` so behaviour is identical
 
 `npm run build`, then publish `dist/` (GitHub Pages, Netlify, Vercel).
 # giftpal
+
+## Claude artifact
+
+`python3 scripts/build-artifact.py out.html` bundles this same React app into one HTML file.
+The artifact is always built from here, so edit the project, never the artifact.
+
+## Design system
+
+Shared components and rules: `docs/DESIGN_SYSTEM.md`. Every dropdown uses the glass menu in `src/design-system/`.

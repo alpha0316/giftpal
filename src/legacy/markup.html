@@ -19,7 +19,9 @@
 
 <button class="fabx" id="fabx" onclick="togglePanel()" aria-label="Prototype info"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-8 8H5l1.800-3A8 8 0 1 1 20 12Z"/><circle cx="12" cy="12" r="2.600"/><path d="m14 14 2 2"/></svg></button>
 <div class="rot">Rotate your phone to portrait to use the prototype</div>
-<div class="stage" id="stage"><div class="phone" id="phone">
+<div class="stage" id="stage">
+<div class="frame" aria-hidden="true"><i class="fb act"></i><i class="fb vup"></i><i class="fb vdn"></i><i class="fb pwr"></i><div class="fbody"><i class="ant a1"></i><i class="ant a2"></i><i class="ant a3"></i><i class="ant a4"></i></div></div>
+<div class="phone" id="phone">
   <div class="statusbar"><span>9:41</span>
     <span class="r">
       <svg width="18" height="12" viewBox="0 0 18 12" fill="#000"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
@@ -49,7 +51,7 @@
     </div>
     <div class="content">
       <div class="rwrap" id="rwrap"><div class="rtrack" id="rtrack"></div></div>
-      <button class="rpager" id="rpager" onclick="setTab('calendar')"><span class="rdots" id="rdots"></span><span class="rva">View All</span></button>
+      <button class="rpager" id="rpager" onclick="MG.src=this;setTab('calendar')"><span class="rdots" id="rdots"></span><span class="rva">View All</span></button>
       <h2 class="sec">Featured Gifts</h2>
       <div class="grid" id="home-grid"></div>
     </div>
@@ -70,16 +72,18 @@
 
   <!-- DETAIL -->
   <section class="screen dt hidden" id="detail">
-    <div class="hero" id="hero" style="background-image:url(assets/jpg-01.jpg)"><div id="hico"><img class="hi" alt="" src="assets/png-07.png" style="left:12.179%;top:14.602%;width:8.077%;animation-duration:3.6s;animation-delay:0s"><img class="hi" alt="" src="assets/png-08.png" style="left:1.026%;top:33.628%;width:7.692%;animation-duration:4.2s;animation-delay:-1.2s"><img class="hi" alt="" src="assets/png-09.png" style="left:8.974%;top:52.212%;width:5.897%;animation-duration:3.9s;animation-delay:-.6s"><img class="hi" alt="" src="assets/png-10.png" style="left:88.718%;top:39.381%;width:11.026%;animation-duration:4.4s;animation-delay:-2s"><img class="hi" alt="" src="assets/png-11.png" style="left:91.795%;top:90.265%;width:5.128%;animation-duration:3.3s;animation-delay:-.9s"></div><div class="demo" id="demo"><button data-d="empty" onclick="setDemo('empty')">Empty</button><button data-d="filled" onclick="setDemo('filled')">Filled</button></div>
+    <div class="dphoto" aria-hidden="true"><img src="assets/detail/beach.jpg" alt=""></div>
+    <div class="hero" id="hero" style="background-image:url(assets/jpg-01.jpg)"><div id="hico"><img class="hi" alt="" src="assets/png-07.png" style="left:12.179%;top:14.602%;width:8.077%;animation-duration:3.6s;animation-delay:0s"><img class="hi" alt="" src="assets/png-08.png" style="left:1.026%;top:33.628%;width:7.692%;animation-duration:4.2s;animation-delay:-1.2s"><img class="hi" alt="" src="assets/png-09.png" style="left:8.974%;top:52.212%;width:5.897%;animation-duration:3.9s;animation-delay:-.6s"><img class="hi" alt="" src="assets/png-10.png" style="left:88.718%;top:39.381%;width:11.026%;animation-duration:4.4s;animation-delay:-2s"><img class="hi" alt="" src="assets/png-11.png" style="left:91.795%;top:90.265%;width:5.128%;animation-duration:3.3s;animation-delay:-.9s"></div><img class="hbag" src="assets/detail/bag.png" alt="">
       <button class="hb" onclick="backToList()" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
       <div class="hbr">
         <button onclick="openShare()" aria-label="Share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button>
-        <button onclick="openSheet('menu')" aria-label="More"><svg width="18" height="18" viewBox="0 0 24 24" fill="#555"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+        <button onclick="openMenu(this)" aria-label="More"><svg width="18" height="18" viewBox="0 0 24 24" fill="#555"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
       </div>
       <div class="ht"><div class="occ" id="d-occ"></div><h2 id="d-title"></h2><p id="d-meta"></p></div>
     </div>
     <div class="tabs" id="d-tabs"></div>
     <div class="dbody" id="d-body"></div>
+    <button class="dfab" onclick="openAddWish()" aria-label="Add your wish"><img src="assets/detail/add-large.svg" width="30" height="30" alt=""></button>
     <div class="cta">
       <button class="pbtn" onclick="openAddWish()"><span style="font-size:22px;line-height:1;font-weight:400">+</span> Add Your Wish</button>
       <button class="sbtn" onclick="goBrowse()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#96008A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Browse Gifts</button>
@@ -132,7 +136,7 @@
   </nav>
 
   <div class="toast" id="toast"></div>
-  <div class="pg" id="pg"><div class="pgs" id="pgs"></div><div class="pgf"><div class="pgp"><b id="pg-p"></b><span class="sd"><img src="assets/product/bolt.svg" alt="">Same Day</span></div><div class="pgfr"><div class="pqty"><button onclick="pgQ(-1)" aria-label="Less">−</button><b id="pg-q">1</b><button class="plus" onclick="pgQ(1)" aria-label="More">+</button></div><button class="pbtn" onclick="toast(WNOTE)"><img src="assets/product/send.svg" alt=""> Send Gift</button></div></div></div><div class="pv" id="pv"><div class="pvb"><span>Preview</span><p>This is how friends see your wishlist</p><button onclick="closePreview()">Exit</button></div><div class="pvs" id="pvs"></div><div class="pvf"><button class="pbtn" disabled>Send A Gift</button></div></div><div class="scrim" id="scrim" onclick="closeSheet()"></div>
+  <div class="pg" id="pg"><div class="pgs" id="pgs"></div><div class="pgf"><div class="pgp"><b id="pg-p"></b><span class="sd"><img src="assets/product/bolt.svg" alt="">Same Day</span></div><div class="pgfr"><div class="pqty"><button onclick="pgQ(-1)" aria-label="Less">−</button><b id="pg-q">1</b><button class="plus" onclick="pgQ(1)" aria-label="More">+</button></div><button class="pbtn" onclick="toast(WNOTE)"><img src="assets/product/send.svg" alt=""> Send Gift</button></div></div></div><div class="scrim" id="scrim" onclick="closeSheet()"></div>
 
   <!-- CREATE -->
   <div class="sheet" id="s-create">
@@ -195,9 +199,13 @@
     <div class="sh-f" style="padding-top:14px"><button class="pbtn" onclick="confirmGift()">Confirm</button></div>
   </div>
 
-  <!-- OPTIONS MENU -->
-  <div class="sheet" id="s-menu" style="padding:10px 0 14px">
-    <div id="menu-list"></div>
+  <!-- PREVIEW: from the options menu, and always before sharing -->
+  <div class="sheet" id="s-preview" role="dialog" aria-label="Wishlist preview">
+    <img class="pvi" id="pv-img" alt="">
+    <button class="pvx" onclick="closeSheet()" aria-label="Back"><img src="assets/detail/back-solid.svg" width="20" height="20" alt=""></button>
+    <img class="pvl" src="assets/detail/giftpal-white.svg" width="81" height="20" alt="giftpal">
+    <div class="pvt"><h2 id="pv-name"></h2><div><img src="assets/png-01.png" alt=""><span><b>Prince Takyi Essandoh</b><p id="pv-meta"></p></span></div></div>
+    <button class="pbtn" onclick="shareNow()">Share Wishlist</button>
   </div>
 
   <!-- SHARE -->

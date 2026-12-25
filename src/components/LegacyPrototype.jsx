@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
+import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import Calendar from './Calendar.jsx'
+import { openGlassMenu } from '../design-system/glassMenu.js'
 import markup from '../legacy/markup.html?raw'
 
 /**
@@ -17,7 +19,14 @@ export default function LegacyPrototype() {
     booted.current = true
     const host = document.getElementById('calendar')
     const calendar = createRoot(host)
-    host.addEventListener('calendar-open', event => calendar.render(<Calendar {...event.detail} />))
+    // flushSync: the card-opening animation measures the page right after this event.
+    // A focused open (from a reminder card) starts a fresh visit on today.
+    let visit = 0
+    host.addEventListener('calendar-open', ({ detail }) => {
+      if (detail.focus) visit++
+      flushSync(() => calendar.render(<Calendar key={visit} {...detail} />))
+    })
+    window.glassMenu = openGlassMenu // the shared dropdown, for legacy/app.js
     const s = document.createElement('script')
     s.src = `${import.meta.env.BASE_URL}legacy/app.js`
     document.body.appendChild(s)

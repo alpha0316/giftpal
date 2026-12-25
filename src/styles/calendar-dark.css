@@ -1,0 +1,320 @@
+/* Dark calendar (Figma "Coming Up"). Sits on top of calendar.css; delete the
+   import in Calendar.jsx to go back to the light look. */
+#calendar,
+#calendar:has([data-theme]) {
+  --sky: #000;
+  --glow: #0b0b0b;
+  --tide: #000;
+  --accent: #fff;
+  background: #000;
+  color: #fff;
+}
+/* ---- picture at the top ---- */
+.gc-scenery {
+  background: #000;
+}
+.gc-film {
+  position: absolute;
+  left: -2px;
+  top: -262px;
+  width: calc(100% + 4px);
+  height: 707px;
+  object-fit: cover;
+}
+#calendar .gc-scenery .gc-waves,
+#calendar:has(.gc-film) .gc-landscape {
+  display: none;
+}
+#calendar:has(.gc-hero[data-month]) .gc-scenery::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: auto;
+  backdrop-filter: none;
+  mask-image: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.3) 24%, transparent 60%),
+    linear-gradient(180deg, transparent 14.5%, #000 50%);
+}
+/* month view: the picture falls out of focus instead of swapping */
+.gc-film,
+.gc-landscape {
+  transition:
+    filter 0.55s ease,
+    scale 0.7s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+#calendar:has(.gc-hero[data-month='true']) :is(.gc-film, .gc-landscape) {
+  filter: blur(16px) brightness(0.55);
+  scale: 1.08;
+}
+#calendar:not(:has(.gc-film)):has(.gc-hero[data-month]) .gc-scenery::after {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.5) 24%, transparent 60%),
+    linear-gradient(180deg, transparent 10%, #000 46%);
+}
+/* ---- top bar ---- */
+.gc-bar::before {
+  display: none;
+}
+#calendar .gc-bar {
+  padding: 0 11px 4px;
+  color: #fff;
+}
+#calendar .gc-bar button.gc-today {
+  height: 30px;
+  padding: 0 9px;
+  font-size: 14px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+#calendar .gc-bar > div button {
+  font-size: 18px;
+}
+.gc-bar img {
+  filter: brightness(0) invert(1);
+}
+.gc-bar > div img {
+  opacity: 0.6;
+}
+.gc-ghost {
+  pointer-events: none;
+}
+/* ---- headline ---- */
+.gc-hero {
+  padding-bottom: 22px;
+}
+#calendar .gc-hero[data-month='false'] {
+  min-height: 236px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+#calendar .gc-summary {
+  padding: 0;
+  width: 100%;
+}
+#calendar .gc-summary h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+}
+.gc-who {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: bottom;
+}
+#calendar .gc-who b {
+  font-weight: 600;
+  color: #fff;
+}
+#calendar .gc-who .gc-face {
+  width: 30px;
+  height: 30px;
+  margin: 0 6px 0 4px;
+  font-size: 15px;
+  object-position: 50% 22%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+  background: #1f3a29;
+  color: #34c759;
+}
+#calendar .gc-summary p,
+#calendar p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  font-weight: 400;
+}
+.gc-emoji {
+  margin-right: 6px;
+}
+#calendar .gc-manage {
+  color: rgba(255, 255, 255, 0.8);
+}
+#calendar .gc-actions button {
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+/* ---- month view ---- */
+.gc-week small {
+  color: rgba(255, 255, 255, 0.55);
+}
+.gc-week button[aria-current] {
+  color: #ff2d8a;
+}
+.gc-week button[aria-pressed='true'] {
+  background: #fff;
+  color: #000;
+}
+.gc-muted {
+  opacity: 0.4;
+}
+/* ---- list ---- */
+.gc-body {
+  background: transparent;
+  box-shadow: none;
+}
+.gc-history {
+  color: #fff;
+}
+#calendar .gc-sticky {
+  background: linear-gradient(transparent, #000 60%, transparent);
+  border-radius: 0;
+  padding: 0 15px 20px;
+}
+.gc-sticky::before {
+  display: none;
+}
+#calendar .gc-filters {
+  gap: 8px;
+  padding: 3px 4px;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+#calendar .gc-filters button {
+  height: 36px;
+  color: rgba(255, 255, 255, 0.8);
+}
+#calendar .gc-filters span,
+#calendar .gc-filters [aria-pressed='true'] span {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+}
+#calendar .gc-filters [aria-pressed='true'] {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  color: #fff;
+  font-weight: 500;
+  box-shadow: none;
+}
+/* a pink and a white light travel around the active tab */
+#calendar .gc-filters [aria-pressed='true']::before,
+#calendar .gc-filters [aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 24px;
+}
+#calendar .gc-filters [aria-pressed='true']::before {
+  inset: -1.5px;
+  filter: blur(2.5px);
+  background: conic-gradient(
+    from var(--kvg),
+    rgba(247, 79, 158, 0.12),
+    #f74f9e 50deg,
+    #ff8cc0 72deg,
+    rgba(247, 79, 158, 0.12) 130deg,
+    rgba(255, 255, 255, 0.12) 180deg,
+    rgba(255, 255, 255, 0.95) 235deg,
+    rgba(255, 255, 255, 0.12) 300deg,
+    rgba(247, 79, 158, 0.12)
+  );
+  animation: kvorbit 5s linear infinite;
+}
+#calendar .gc-filters [aria-pressed='true']::after {
+  inset: 0;
+  background: #1d1d1d;
+}
+@media (prefers-reduced-motion: reduce) {
+  #calendar .gc-filters [aria-pressed='true']::before {
+    animation: none;
+  }
+}
+#calendar .gc-period h3 {
+  color: rgba(255, 255, 255, 0.7);
+}
+#calendar .gc-period[data-today='true'] h3 {
+  color: #fff;
+}
+#calendar button.gc-event {
+  background: #1d1d1d;
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+}
+#calendar .gc-event:active {
+  background: #262626;
+}
+#calendar .gc-period[data-today='true'] .gc-event {
+  background: linear-gradient(180deg, #1d1d1d 59%, #660030);
+}
+#calendar .gc-date {
+  background: #000;
+  color: #fff;
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+}
+#calendar .gc-date small {
+  background: #111;
+  color: #fff;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.2);
+}
+#calendar .gc-period[data-today='true'] .gc-date small {
+  background: #64002f;
+}
+.gc-divider img {
+  filter: brightness(0) invert(1);
+  opacity: 0.45;
+}
+.gc-face {
+  background: rgba(52, 199, 89, 0.12);
+  color: #34c759;
+  object-position: 50% 22%;
+}
+#calendar .gc-event-copy,
+#calendar .gc-row {
+  color: #fff;
+}
+#calendar .gc-event-copy small,
+#calendar .gc-row small {
+  color: rgba(255, 255, 255, 0.45);
+}
+#calendar .gc-event-copy strong {
+  color: #fff;
+}
+#calendar .gc-group {
+  background: #141414;
+  box-shadow: none;
+}
+#calendar .gc-group h3 {
+  color: rgba(255, 255, 255, 0.6);
+}
+#calendar .gc-group > div {
+  background: #1d1d1d;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+.gc-person i {
+  border-color: #1d1d1d;
+}
+#calendar .gc-add {
+  background: #9c008f;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+/* ---- sheets stay light, like the rest of the app ---- */
+#calendar .gc-overlay {
+  --p: #96008a;
+  --accent: #96008a;
+  color: #120f15;
+}
+#calendar .gc-overlay p {
+  color: #614063;
+}
+#calendar .gc-overlay .gc-row {
+  color: #120f15;
+}
+/* status bar is drawn by the desktop frame, so the bar can sit closer to it there */
+html:not(.m) #calendar .gc-bar {
+  margin-top: -14px;
+}
+html:not(.m) #calendar .gc-hero[data-month='false'] {
+  min-height: 250px;
+}
+#calendar .gc-row small img {
+  filter: drop-shadow(0 0 0.6px #fff);
+}

@@ -1,0 +1,16 @@
+/* GiftPal colours that have a light and a dark value.
+   Put data-theme-dark or .dt.dark / #calendar on a dark page and children follow. */
+:root {
+  --gp-card: #fafafa; /* every product card */
+  --gp-card-line: rgba(0, 0, 0, 0.04);
+}
+.dt.dark,
+#calendar,
+[data-dark] {
+  --gp-card: #191919; /* #FAFAFA at 10% on black, as in the dark Figma screens */
+  --gp-card-line: rgba(255, 255, 255, 0.06);
+}
+#calendar .gc-overlay {
+  --gp-card: #fafafa;
+  --gp-card-line: rgba(0, 0, 0, 0.04);
+}

@@ -13,11 +13,12 @@ const types = [
   ['Work', 'Work'],
   ['Other', 'Other'],
 ]
-const people = [
-  ['Perez Sam', '@perezm', 'perez.png'],
-  ['Ama Arthur', '@ama.o', 'ama.png'],
-  ['Priscilla Martins', '@priscilla.m', 'priscilla.png'],
-  ['Abena Boateng', '@abena_b', 'abena.svg'],
+const phone = '+233 55 94 11 901'
+export const people = [
+  ['Perez Sam', '@perezm', 'perez.png', phone],
+  ['Ama Arthur', '@ama.o', 'ama.png', phone],
+  ['Priscilla Martins', '@priscilla.m', 'priscilla.png', phone],
+  ['Abena Boateng', '@abena_b', 'abena.svg', phone],
 ]
 const reminders = [
   '1 Day Before',
@@ -120,13 +121,27 @@ function DateWheels({ date, setDate }) {
   )
 }
 
-export default function AddOccasion({ initialDate, onClose, onSave }) {
-  const [step, setStep] = useState(0)
-  const [type, setType] = useState(null)
-  const [name, setName] = useState('')
+/* only: edit just that step (0 occasion, 1 person, 2 date, 3 reminders) of an existing event */
+export default function AddOccasion({
+  initialDate,
+  event,
+  only,
+  onClose,
+  onSave,
+}) {
+  const editing = only != null
+  const [step, setStep] = useState(only || 0)
+  const [type, setType] = useState(
+    () =>
+      (event &&
+        (types.find((t) => t[0] === event.label) ||
+          types.find((t) => t[1] === event.kind))) ||
+      null,
+  )
+  const [name, setName] = useState(event?.name || '')
   const [query, setQuery] = useState('')
   const [date, setDate] = useState(initialDate)
-  const [alerts, setAlerts] = useState([reminders[0]])
+  const [alerts, setAlerts] = useState(event?.reminders || [reminders[0]])
   const [custom, setCustom] = useState(false)
   const [offset, setOffset] = useState('2')
   const q = query.trim()
@@ -144,7 +159,7 @@ export default function AddOccasion({ initialDate, onClose, onSave }) {
   ][step]
   function next() {
     if (!ready) return
-    if (step < 3) {
+    if (step < 3 && !editing) {
       setStep(step + 1)
       return
     }
@@ -179,16 +194,20 @@ export default function AddOccasion({ initialDate, onClose, onSave }) {
       >
         <div
           className="ao-progress"
-          aria-label={'Step ' + (step + 1) + ' of 4'}
+          aria-label={editing ? undefined : 'Step ' + (step + 1) + ' of 4'}
         >
-          {step > 0 && (
-            <button aria-label="Back" onClick={() => setStep(step - 1)}>
-              <img src={base + 'back.svg'} alt="" />
-            </button>
+          {!editing && (
+            <>
+              {step > 0 && (
+                <button aria-label="Back" onClick={() => setStep(step - 1)}>
+                  <img src={base + 'back.svg'} alt="" />
+                </button>
+              )}
+              {[0, 1, 2, 3].map((i) => (
+                <i key={i} className={i <= step ? 'active' : ''} />
+              ))}
+            </>
           )}
-          {[0, 1, 2, 3].map((i) => (
-            <i key={i} className={i <= step ? 'active' : ''} />
-          ))}
           <button aria-label="Close" autoFocus onClick={onClose}>
             ×
           </button>
@@ -324,7 +343,7 @@ export default function AddOccasion({ initialDate, onClose, onSave }) {
         )}
         {(step !== 0 || type) && (
           <button className="ao-next" disabled={!ready} onClick={next}>
-            {step === 3 ? 'Save Event' : 'Continue'}
+            {editing ? 'Save Changes' : step === 3 ? 'Save Event' : 'Continue'}
           </button>
         )}
       </div>

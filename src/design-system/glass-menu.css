@@ -1,0 +1,233 @@
+/* GiftPal dropdown: glass that grows out of the control that was tapped */
+.gm-layer {
+  --gm-spring: cubic-bezier(0.3, 1.35, 0.45, 1);
+  position: absolute;
+  inset: 0;
+  z-index: 58;
+  overflow: hidden;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  .gm-layer,
+  .gm-source {
+    --gm-spring: linear(
+      0, 0.042, 0.144, 0.281, 0.43, 0.573, 0.7, 0.806, 0.889, 0.951, 0.993,
+      1.019, 1.033, 1.038, 1.036, 1.031, 1.025, 1.018, 1.012, 1.007, 1.003, 1
+    );
+  }
+}
+.gm-panel {
+  --gm-text: #1c1c1e;
+  --gm-press: rgba(0, 0, 0, 0.08);
+  --gm-line: rgba(0, 0, 0, 0.09);
+  --gm-red: #e5162d;
+  --gm-glass:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.3) 45%, rgba(255, 255, 255, 0.5)),
+    rgba(250, 250, 252, 0.5);
+  --gm-rim:
+    inset 0 0 0 0.6px rgba(255, 255, 255, 0.8), inset 1px 1px 1px #fff,
+    inset -1px -1px 1px rgba(255, 255, 255, 0.7), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --gm-shadow: 0 16px 44px rgba(20, 16, 30, 0.24);
+  position: absolute;
+  overflow: hidden;
+  outline: 0;
+  color: var(--gm-text);
+  background: var(--gm-glass);
+  backdrop-filter: blur(24px) saturate(1.9);
+  -webkit-backdrop-filter: blur(24px) saturate(1.9);
+  box-shadow: var(--gm-rim), 0 0 0 rgba(0, 0, 0, 0);
+  opacity: 0;
+  /* closing: gather quickly, then hand back to the control */
+  transition:
+    left 0.34s cubic-bezier(0.35, 0, 0.15, 1),
+    top 0.34s cubic-bezier(0.35, 0, 0.15, 1),
+    width 0.34s cubic-bezier(0.35, 0, 0.15, 1),
+    height 0.34s cubic-bezier(0.35, 0, 0.15, 1),
+    border-radius 0.34s,
+    box-shadow 0.3s,
+    opacity 0.14s 0.26s;
+}
+.gm-panel[data-tone='dark'] {
+  --gm-text: #fff;
+  --gm-press: rgba(255, 255, 255, 0.18);
+  --gm-line: rgba(255, 255, 255, 0.14);
+  --gm-red: #ff6b7a;
+  --gm-glass:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.1)),
+    rgba(48, 48, 44, 0.42);
+  --gm-rim:
+    inset 0 0 0 0.6px rgba(255, 255, 255, 0.28),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.5),
+    inset -1px -1px 1px rgba(255, 255, 255, 0.2);
+  --gm-shadow: 0 16px 44px rgba(0, 0, 0, 0.42);
+}
+.gm-panel[data-open='true'] {
+  opacity: 1;
+  box-shadow: var(--gm-rim), var(--gm-shadow);
+  transition:
+    left 0.62s var(--gm-spring),
+    top 0.66s var(--gm-spring),
+    width 0.62s var(--gm-spring),
+    height 0.7s var(--gm-spring),
+    border-radius 0.5s,
+    box-shadow 0.4s,
+    opacity 0.08s;
+}
+.gm-list {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  min-width: 198px;
+  max-width: 300px;
+  padding: 8px;
+  display: grid;
+}
+.gm-list.gm-right {
+  left: auto;
+  right: 0;
+}
+.gm-list.gm-up {
+  top: auto;
+  bottom: 0;
+}
+.gm-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--gm-text);
+  text-align: left;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(-14px) scale(0.86);
+  transform-origin: 0 0;
+  transition:
+    opacity 0.14s,
+    filter 0.16s,
+    transform 0.3s,
+    background 0.15s;
+}
+.gm-right .gm-item {
+  transform-origin: 100% 0;
+}
+.gm-panel[data-open='true'] .gm-item {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition:
+    opacity 0.28s calc(var(--i) * 0.035s),
+    filter 0.34s calc(var(--i) * 0.035s),
+    transform 0.6s calc(var(--i) * 0.035s) var(--gm-spring),
+    background 0.15s;
+}
+.gm-item:active,
+.gm-item:focus-visible {
+  background: var(--gm-press);
+  outline: 0;
+}
+@media (hover: hover) {
+  .gm-item:hover {
+    background: var(--gm-press);
+  }
+}
+.gm-item[data-danger] {
+  color: var(--gm-red);
+}
+.gm-item[data-divider] {
+  margin-top: 13px;
+}
+.gm-item[data-divider]::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: -7px;
+  height: 1px;
+  background: var(--gm-line);
+}
+.gm-icon {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.gm-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.gm-panel[data-tone='dark'] .gm-item:not([data-danger]) .gm-icon {
+  filter: brightness(0) invert(1);
+}
+.gm-label {
+  flex: 1;
+  white-space: nowrap;
+}
+.gm-check {
+  width: 6px;
+  height: 11px;
+  margin: -3px 3px 0 14px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+}
+[aria-checked='true'] > .gm-check {
+  opacity: 1;
+}
+.gm-switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin-left: 10px;
+  border-radius: 13px;
+  background: rgba(120, 120, 128, 0.32);
+  transition: background 0.25s;
+}
+.gm-switch::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.4s var(--gm-spring);
+}
+[aria-checked='true'] > .gm-switch {
+  background: #96008a;
+}
+[aria-checked='true'] > .gm-switch::after {
+  transform: translateX(18px);
+}
+/* the control steps aside while its glass is out */
+.gm-source {
+  transition:
+    opacity 0.16s 0.24s,
+    filter 0.2s 0.2s,
+    transform 0.4s 0.12s var(--gm-spring, ease-out) !important;
+}
+.gm-source.gm-away {
+  opacity: 0;
+  filter: blur(6px) !important;
+  transform: scale(1.12);
+  transition:
+    opacity 0.12s,
+    filter 0.16s,
+    transform 0.3s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gm-panel,
+  .gm-item,
+  .gm-source,
+  .gm-switch::after {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}

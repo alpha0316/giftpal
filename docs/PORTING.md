@@ -24,8 +24,8 @@ Data: `GIFTS`, `PALS`, `GEN`, `REM` (reminders), `OCC` (occasions) move to `src/
 | Wishlists | `WishlistGrid`, `WishlistTile`, `EmptyWishlists` (animated carousel) |
 | Detail | `DetailHero` (icons bounce, collapse on scroll), `Tabs`, `OverviewTab`, `WishesTab`, `PeopleTab`, `StickyNote` |
 | Flows | `AddWishScreen`, `PreviewScreen`, `ProductScreen` |
-| Sheets | `Sheet`, `CreateWishlistSheet`, `OccasionSheet`, `DateSheet`, `PickSheet`, `MenuSheet`, `ShareSheet`, `ConfirmSheet`, `Keyboard` |
-| Shared | `Toast` (with Undo), `Button`, `Field`, `Heart` |
+| Sheets | `Sheet`, `CreateWishlistSheet`, `OccasionSheet`, `DateSheet`, `PickSheet`, `ShareSheet`, `ConfirmSheet`, `Keyboard` |
+| Shared | `GlassMenu` (every dropdown, already in `src/design-system/`), `Toast` (with Undo), `Button`, `Field`, `Heart` |
 
 ## 3. Behaviours to keep
 
