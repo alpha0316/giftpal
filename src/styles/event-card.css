@@ -42,7 +42,6 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: var(--scene, none) center top / auto 100% no-repeat;
 }
 .ev-scene .gc-film {
   left: 0;

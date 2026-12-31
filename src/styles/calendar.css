@@ -7,7 +7,6 @@
   color: #24132f;
 }
 #calendar:has([data-theme='Birthday']) {
-  --scene: url('/assets/calendar/sky.png');
 
   --sky: #e8f7ff;
   --glow: #c7e9ff;
@@ -15,28 +14,24 @@
   --accent: #96008a;
 }
 #calendar:has([data-theme='Marriage']) {
-  --scene: url('/assets/calendar/marriage.jpg');
   --sky: #fffaf0;
   --glow: #ffeac6;
   --tide: #f3cf98;
   --accent: #895311;
 }
 #calendar:has([data-theme='Romantic'], [data-theme='Anniversary']) {
-  --scene: url('/assets/calendar/romantic.jpg');
   --sky: #fff4f6;
   --glow: #ffd9e0;
   --tide: #ffa6be;
   --accent: #ac244f;
 }
 #calendar:has([data-theme='Work']) {
-  --scene: url('/assets/calendar/work.jpg');
   --sky: #f1f8ff;
   --glow: #d6ecff;
   --tide: #a2c5fc;
   --accent: #2452a2;
 }
 #calendar:has([data-theme='Graduation']) {
-  --scene: url('/assets/calendar/graduation.jpg');
   --sky: #fff6eb;
   --glow: #cbf5ed;
   --tide: #91ded5;
@@ -46,13 +41,6 @@
 .gc-hero {
   --p: var(--accent);
 }
-.gc-landscape {
-  position: absolute;
-  inset: -2%;
-  z-index: -3;
-  background: var(--scene, none) center var(--horizon, 46%) / cover no-repeat;
-  isolation: isolate;
-}
 .gc-scenery {
   position: absolute;
   inset: 0;
@@ -60,14 +48,6 @@
   isolation: isolate;
   pointer-events: none;
   background: linear-gradient(180deg, var(--sky), var(--glow) 50%, var(--tide));
-}
-.gc-scenery .gc-landscape {
-  bottom: auto;
-  height: 410px;
-}
-.gc-scenery .gc-waves {
-  top: 170px;
-  height: 230px;
 }
 .gc-bar {
   position: relative;
@@ -114,288 +94,11 @@
     transparent 100%
   );
 }
-#calendar:has([data-theme='Birthday']) .gc-landscape {
-  height: auto;
-  aspect-ratio: 1;
-  top: clamp(-43px, -4.5vh, -24px);
-  background-size: 100% 100%;
-  animation: gc-clouds 17s ease-in-out infinite alternate;
-}
-#calendar:has([data-theme='Birthday']) .gc-waves {
-  display: none;
-}
-/* Both masks follow the square Figma sky asset, including its rigging and ribbons. */
-#calendar:has([data-theme='Birthday']) .gc-landscape::before,
-#calendar:has([data-theme='Birthday']) .gc-landscape::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: inherit;
-}
-.gc-landscape::before {
-  mask-image:
-    radial-gradient(ellipse 16% 14% at 12% 29%, black 80%, transparent),
-    radial-gradient(ellipse 13% 15% at 17% 40%, black 79%, transparent);
-  transform-origin: 12% 26%;
-  animation: gc-gift 5.8s ease-in-out infinite alternate;
-}
-.gc-landscape::after {
-  mask-image: radial-gradient(
-    ellipse 10% 10% at 90% 42%,
-    black 82%,
-    transparent
-  );
-  transform-origin: 91% 39%;
-  animation: gc-gift 4.4s -2s ease-in-out infinite alternate-reverse;
-}
-@keyframes gc-clouds {
-  from {
-    transform: translateX(-0.75%) scale(1.005);
-  }
-  to {
-    transform: translateX(0.75%) scale(1.029);
-  }
-}
-@keyframes gc-gift {
-  0% {
-    transform: translateY(-1%) rotate(-2deg);
-  }
-  48% {
-    transform: translate(0.3%, 0.12%) rotate(1deg);
-  }
-  100% {
-    transform: translateY(1.15%) rotate(2.4deg);
-  }
-}
+
 .gc-actions button {
   box-shadow: 0 2px 8px #24132f22;
 }
-.gc-waves {
-  opacity: 0.25;
-}
-.gc-waves {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 200%;
-  height: 60%;
-  pointer-events: none;
-  z-index: -1;
-}
-.gc-waves path:first-child {
-  fill: #ffffff38;
-  animation: gc-drift 19s linear infinite;
-}
-.gc-waves path:last-child {
-  fill: var(--tide);
-  opacity: 0.52;
-  animation: gc-drift 14s linear infinite reverse;
-}
-@keyframes gc-drift {
-  to {
-    transform: translateX(-50%);
-  }
-}
-/* Keep the light and cloud masks registered to each square photograph. */
-.gc-scenery:is(
-    [data-scene='Work'],
-    [data-scene='Graduation'],
-    [data-scene='Romantic'],
-    [data-scene='Marriage']
-  )
-  .gc-landscape {
-  height: auto;
-  aspect-ratio: 1;
-  min-width: 380px;
-  left: 50%;
-  width: 104%;
-  transform: translateX(-50%);
-  top: -18px;
-}
-.gc-scenery[data-scene='Romantic'] .gc-landscape {
-  top: -39px;
-}
-.gc-scenery:is(
-    [data-scene='Work'],
-    [data-scene='Graduation'],
-    [data-scene='Romantic'],
-    [data-scene='Marriage']
-  )
-  .gc-waves {
-  display: none;
-}
-.gc-air,
-.gc-light,
-.gc-reflections {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.gc-air {
-  background: inherit;
-  animation: gc-wind 21s ease-in-out infinite alternate;
-}
-@keyframes gc-wind {
-  from {
-    transform: translateX(-2%);
-  }
-  to {
-    transform: translateX(4%);
-  }
-}
-.gc-light {
-  mix-blend-mode: screen;
-  transform-origin: var(--sun);
-  animation: gc-sunlight 9s ease-in-out infinite alternate;
-}
-@keyframes gc-sunlight {
-  from {
-    opacity: 0.24;
-    transform: scale(0.87);
-  }
-  to {
-    opacity: 0.89;
-    transform: scale(1.12);
-  }
-}
-[data-scene='Work'] .gc-air {
-  mask-image:
-    linear-gradient(90deg, transparent 14%, black 25% 77%, transparent 87%),
-    linear-gradient(black 40%, transparent 55%);
-  mask-composite: intersect;
-  animation-duration: 26s;
-}
-[data-scene='Work'] .gc-light {
-  --sun: 46% 71%;
-  background:
-    radial-gradient(ellipse 46% 35% at var(--sun), #ffba55aa, transparent),
-    radial-gradient(ellipse 26% 18% at 25% 14%, #ffb45c80, transparent);
-}
-[data-scene='Work'] .gc-reflections {
-  background:
-    radial-gradient(ellipse 1.5% 7% at 85% 64%, #fff3be, transparent),
-    radial-gradient(ellipse 1.2% 6% at 8% 42%, #ffdf98, transparent);
-  animation: gc-glint 9s ease-in-out infinite;
-}
-@keyframes gc-glint {
-  0%,
-  100% {
-    opacity: 0.05;
-  }
-  45% {
-    opacity: 0.95;
-  }
-  72% {
-    opacity: 0.28;
-  }
-}
-[data-scene='Graduation'] .gc-air {
-  mask-image:
-    linear-gradient(black 11%, transparent 18%),
-    radial-gradient(ellipse 40% 17% at 55% 72%, black 50%, transparent),
-    radial-gradient(ellipse 14% 7% at 82% 69%, black, transparent);
-  animation-duration: 18s;
-}
-[data-scene='Graduation'] .gc-light {
-  --sun: 83% 20%;
-  background: radial-gradient(
-    circle at var(--sun),
-    #fff9b9 1%,
-    #ffc04ea1 9%,
-    transparent 23%
-  );
-}
-[data-scene='Graduation'] .gc-reflections {
-  transform-origin: 83% 20%;
-  background: conic-gradient(
-    from 180deg at 83% 20%,
-    transparent 18deg,
-    #ffedb273 22deg,
-    transparent 27deg,
-    #fff5c080 35deg,
-    transparent 39deg,
-    #ffe5a282 50deg,
-    transparent 56deg,
-    #fff5c050 60deg,
-    transparent 66deg
-  );
-  mask-image: radial-gradient(circle at 83% 20%, black, transparent 46%);
-  animation: gc-rays 13s ease-in-out infinite alternate;
-}
-@keyframes gc-rays {
-  from {
-    opacity: 0.25;
-    transform: rotate(-3deg);
-  }
-  to {
-    opacity: 0.95;
-    transform: rotate(3deg);
-  }
-}
-[data-scene='Romantic'] .gc-air {
-  mask-image:
-    radial-gradient(ellipse 21% 15% at 54% 10%, black 40%, transparent),
-    radial-gradient(ellipse 32% 14% at 64% 59%, black 45%, transparent);
-}
-[data-scene='Romantic'] .gc-light {
-  --sun: 11% 57.5%;
-  background: radial-gradient(
-    circle at var(--sun),
-    #fffec8 1%,
-    #ffc754a6 8%,
-    transparent 22%
-  );
-  animation-duration: 7s;
-}
-[data-scene='Romantic'] .gc-reflections {
-  background: inherit;
-  mask-image:
-    linear-gradient(transparent 75%, black 80% 90%, transparent 96%),
-    linear-gradient(90deg, transparent 9%, black 25% 85%, transparent 92%);
-  mask-composite: intersect;
-  transform-origin: center 76%;
-  animation: gc-surf 4.6s ease-in-out infinite;
-}
-[data-scene='Romantic'] .gc-reflections::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    178deg,
-    transparent 0 5px,
-    #fff1c8aa 6px,
-    transparent 7px 10px
-  );
-  mask-image: radial-gradient(ellipse 16% 15% at 15% 84%, black, transparent);
-  animation: gc-glint 2.3s ease-in-out infinite;
-}
-@keyframes gc-surf {
-  0%,
-  100% {
-    transform: scaleY(0.97);
-  }
-  52% {
-    transform: scaleY(1.09) translateX(-0.45%);
-  }
-}
-[data-scene='Marriage'] .gc-air {
-  mask-image: radial-gradient(ellipse 24% 46% at 50% 41%, black, transparent);
-  animation-duration: 14s;
-}
-[data-scene='Marriage'] .gc-light {
-  --sun: 46% 9%;
-  background:
-    radial-gradient(ellipse at var(--sun), #ffe4a979, transparent 53%),
-    radial-gradient(circle at 14% 34%, #fff2b687, transparent 26%),
-    radial-gradient(circle at 83% 57%, #ffdf956b, transparent 25%);
-}
-[data-scene='Marriage'] .gc-reflections {
-  background:
-    radial-gradient(circle at 28% 14%, #fff9dc, transparent 2%),
-    radial-gradient(circle at 69% 32%, #fffde6, transparent 3%),
-    radial-gradient(circle at 18% 59%, #fffce1, transparent 2%);
-  animation: gc-glint 6s -2s ease-in-out infinite;
-}
+
 @media (prefers-reduced-motion: reduce) {
   #calendar .gc-scenery *,
   #calendar .gc-scenery *::before,

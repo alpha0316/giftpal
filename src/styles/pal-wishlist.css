@@ -1,0 +1,222 @@
+.pw-page {
+  --pw-header-offset: 0px;
+  color: #141213;
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+}
+.pl-calendar-sheet .pw-page {
+  --pw-header-offset: 30px;
+}
+.pw-top {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  min-height: calc(90px - var(--pw-header-offset));
+  margin-bottom: calc(var(--pw-header-offset) - 90px);
+  padding: calc(42px - var(--pw-header-offset)) 16px 0;
+  pointer-events: none;
+}
+html.m .pw-top {
+  padding-top: max(
+    calc(42px - var(--pw-header-offset)),
+    env(safe-area-inset-top, 0px)
+  );
+}
+html.m .pl-calendar-sheet .pw-top {
+  padding-top: 12px;
+}
+.pw-top button {
+  display: grid;
+  align-self: flex-start;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: #fafafacc;
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+.pw-top img {
+  width: 20px;
+  height: 20px;
+}
+.pw-top button[aria-haspopup='menu'] img {
+  rotate: 90deg;
+}
+.pw-header {
+  position: relative;
+  padding: calc(218px - var(--pw-header-offset)) 15px 0;
+}
+.pw-sunset {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(288px - var(--pw-header-offset));
+  overflow: hidden;
+  background: #ffedbd;
+  pointer-events: none;
+}
+.pw-sunset img {
+  position: absolute;
+  top: calc(-183px - var(--pw-header-offset));
+  left: 50%;
+  width: max(106.4%, 415px);
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
+.pw-sunset::after {
+  content: '';
+  position: absolute;
+  inset: calc(70px - var(--pw-header-offset)) 0 0;
+  background: linear-gradient(180deg, #fff0, #fff);
+}
+.pw-intro {
+  position: relative;
+}
+.pw-intro h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 30px;
+}
+.pw-owner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 37px;
+}
+.pw-owner .rm-face {
+  width: 37px;
+  height: 37px;
+}
+.pw-owner b,
+.pw-owner small {
+  display: block;
+  font-size: 14px;
+  line-height: 19px;
+}
+.pw-owner b {
+  font-weight: 600;
+}
+.pw-owner small {
+  color: #666;
+}
+.pw-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 30px;
+  margin: 27px 0 0;
+  padding: 0 15px;
+  list-style: none;
+}
+.pw-product {
+  position: relative;
+  min-width: 0;
+}
+.pw-item {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+}
+.pw-product-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 148px;
+  margin-bottom: 7px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  padding: 6px 8px;
+}
+.pw-product-art img {
+  width: 100%;
+  height: 136px;
+  object-fit: contain;
+}
+.pw-product[data-wish='b1'] {
+  --pw-art-width: 162px;
+  --pw-art-height: 162px;
+  --pw-art-top: -6px;
+}
+.pw-product[data-wish='headphones'] {
+  --pw-art-width: 133px;
+  --pw-art-height: 133px;
+  --pw-art-top: 6px;
+}
+.pw-product[data-wish='b4'] {
+  --pw-art-width: 122px;
+  --pw-art-height: 153px;
+  --pw-art-top: -18px;
+}
+.pw-product:is([data-wish='b1'], [data-wish='headphones'], [data-wish='b4'])
+  .pw-product-art
+  img {
+  position: absolute;
+  top: var(--pw-art-top);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, var(--pw-art-width));
+  height: var(--pw-art-height);
+}
+.pw-item b {
+  display: block;
+  color: #202126;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.pw-item small {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.pw-price {
+  color: #64002f;
+  font-weight: 550;
+}
+.pw-gifted {
+  color: #606068;
+}
+.pw-heart {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffffdc;
+}
+.pw-heart img {
+  width: 24px;
+  height: 24px;
+}
+.pw-empty {
+  margin: 24px 15px;
+  color: #666;
+}
+
+/* Product and save sheets can open on top of a wishlist reached from Calendar. */
+.phone:has(.pl-calendar-modal .pw-page) > .pg {
+  z-index: 59;
+}
+.phone:has(.pl-calendar-modal .pw-page) > .toast {
+  z-index: 60;
+}
+.phone:has(.pl-calendar-modal .pw-page) > .scrim {
+  z-index: 61;
+}
+.phone:has(.pl-calendar-modal .pw-page) > .sheet {
+  z-index: 62;
+}
+.phone:has(.pl-calendar-modal .pw-page) > #kbd {
+  z-index: 63;
+}

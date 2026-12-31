@@ -16,14 +16,10 @@
 .gc-film {
   position: absolute;
   left: -2px;
-  top: -262px;
+  top: var(--dark);
   width: calc(100% + 4px);
   height: 707px;
   object-fit: cover;
-}
-#calendar .gc-scenery .gc-waves,
-#calendar:has(.gc-film) .gc-landscape {
-  display: none;
 }
 #calendar:has(.gc-hero[data-month]) .gc-scenery::after {
   content: '';
@@ -37,20 +33,15 @@
     linear-gradient(180deg, transparent 14.5%, #000 50%);
 }
 /* month view: the picture falls out of focus instead of swapping */
-.gc-film,
-.gc-landscape {
+.gc-film {
   transition:
+    opacity 0.5s,
     filter 0.55s ease,
     scale 0.7s cubic-bezier(0.2, 0.9, 0.25, 1);
 }
-#calendar:has(.gc-hero[data-month='true']) :is(.gc-film, .gc-landscape) {
+#calendar:has(.gc-hero[data-month='true']) .gc-film {
   filter: blur(16px) brightness(0.55);
   scale: 1.08;
-}
-#calendar:not(:has(.gc-film)):has(.gc-hero[data-month]) .gc-scenery::after {
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.5) 24%, transparent 60%),
-    linear-gradient(180deg, transparent 10%, #000 46%);
 }
 /* ---- top bar ---- */
 .gc-bar::before {

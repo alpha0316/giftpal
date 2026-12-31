@@ -1,14 +1,25 @@
+import GiftReceipt from './GiftReceipt.jsx'
 import AddOccasion, { people as contacts } from './AddOccasion.jsx'
 import EventCard from './EventCard.jsx'
 import GlassMenu from '../design-system/GlassMenu.jsx'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { monthMotion, snapshot } from './calendarMotion.js'
+import {
+  dateAt,
+  dayKey as key,
+  loadCalendar as initialData,
+  occasionsFrom,
+  saveCalendar,
+} from '../data/occasions.js'
+import { giftHistory } from '../data/pals.js'
 import '../styles/calendar.css'
 import '../styles/calendar-dark.css'
+import '../styles/calendar-light.css'
+import { Clip, OccasionIcon } from './ReminderParts.jsx'
+import { calendarMode, setCalendarMode } from '../data/calendarMode.js'
 
 const assets = 'assets/calendar/'
 // Same clip as the birthday card on Home, so one can open into the other
-const birthdayFilm = 'assets/rem-bday.mp4'
 const icons = {
   Birthday: 'cake',
   Anniversary: 'ring',
@@ -26,82 +37,31 @@ const occasions = {
   Other: ['special day', 'Best wishes'],
 }
 
-function CalendarWaves() {
-  return (
-    <svg
-      className="gc-waves"
-      viewBox="0 0 800 200"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <path d="M0 70 Q100 10 200 70 T400 70 T600 70 T800 70 V200 H0Z" />
-      <path d="M0 115 Q100 65 200 115 T400 115 T600 115 T800 115 V200 H0Z" />
-    </svg>
-  )
-}
 const photos = {
-  'Ama Arthur': assets + 'ama.png',
+  'Ama Arthur': 'assets/pals/ama-arthur.png',
+  'Kofi Norbet': 'assets/pals/kofi-norbet.png',
   'Perez Sam': assets + 'perez.png',
   'Ama Owusu': 'assets/png-33.png',
   'Priscilla Martins': 'assets/png-26.png',
 }
-const emoji = {
-  Birthday: '🎂',
-  Anniversary: '💝',
-  Marriage: '💍',
-  Graduation: '🎓',
-  Romantic: '🌹',
-  Work: '💼',
-  Wishlist: '💝',
-}
-function Film() {
-  return birthdayFilm.endsWith('.mp4') ? (
-    <video
-      className="gc-film"
-      src={birthdayFilm}
-      poster="assets/rem-bday-poster.jpg"
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="auto"
-    />
-  ) : (
-    <img className="gc-film" src={birthdayFilm} alt="" />
-  )
-}
 /* "Birthday cheers for (photo) Ama!" : the name carries the photo and the weight */
-function Title({ event, text }) {
+function Title({ event, text, onProfile }) {
   const first = event.name.split(' ')[0]
   const at = event.kind === 'Wishlist' ? -1 : text.indexOf(first)
   if (at < 0) return <h1>{text}</h1>
   return (
     <h1>
       <span>{text.slice(0, at)}</span>
-      <span className="gc-who">
+      <button className="gc-who" onClick={e=>onProfile(event.name,e.currentTarget)} aria-label={'View profile for '+event.name}>
         <Face name={event.name} />
         <b>{text.slice(at)}</b>
-      </span>
+      </button>
     </h1>
   )
 }
-const dateAt = (d, offset = 0) =>
-  new Date(d.getFullYear(), d.getMonth(), d.getDate() + offset, 12)
 const fmt = (d, opts) => d.toLocaleDateString('en-US', opts)
-const key = (d) =>
-  [d.getFullYear(), d.getMonth() + 1, d.getDate()]
-    .map((n) => String(n).padStart(2, '0'))
-    .join('-')
 const days = (a, b) => Math.round((dateAt(a) - dateAt(b)) / 86400000)
 const short = (d) => fmt(d, { month: 'short', day: 'numeric' })
-const storageKey = 'giftpal-calendar-v1'
-function initialData() {
-  try {
-    const data = JSON.parse(localStorage.getItem(storageKey))
-    if (data?.anchor && Array.isArray(data.events)) return data
-  } catch {}
-  return { anchor: key(new Date()), events: [] }
-}
 function Icon({ name }) {
   return <img alt="" src={assets + name + '.svg'} />
 }
@@ -174,14 +134,6 @@ function OccasionCard({ event, today, onSelect }) {
   )
 }
 
-const sampleEvents = [
-  [0, 'Ama Arthur', 'Birthday'],
-  [7, 'Priscilla Martins', 'Anniversary'],
-  [21, 'Kwame Asante', 'Graduation'],
-  [28, 'Perez Sam', 'Graduation'],
-  [40, 'Kofi Mensah', 'Work'],
-  [55, 'Nana Yaa', 'Marriage'],
-]
 function headline(event, today) {
   const first = event.name.split(' ')[0]
   const away = days(event.date, today)
@@ -229,11 +181,11 @@ function weekHeadline(items, when) {
   return items.length + ' reasons to celebrate ' + when
 }
 
-function PeriodPicker({ value, onPick }) {
+function PeriodPicker({ value, onPick, tone }) {
   return (
     <span className="gc-picker">
       <GlassMenu
-        tone="dark"
+        tone={tone}
         className="gc-today"
         items={['Today', 'Tomorrow', 'Next Week'].map((label) => ({
           label,
@@ -250,22 +202,7 @@ function PeriodPicker({ value, onPick }) {
 
 function CalendarActivity({ anchor, show, children }) {
   const [filter, setFilter] = useState('Coming Up')
-  const entries = Array.from({ length: 18 }, (_, i) => {
-    const [name, kind, amount] = [
-      ['Perez Sam', 'Birthday', 110],
-      ['Ama Owusu', 'Gift Card', 80],
-      ['Perez Sam', 'Anniversary', 120],
-      ['Ama Owusu', 'Graduation', 210],
-      ['Kwame Asante', 'Birthday', 150],
-      ['Priscilla Martins', 'Gift Card', 250],
-    ][i % 6]
-    const date = new Date(
-      anchor.getFullYear(),
-      anchor.getMonth() - Math.floor(i / 2),
-      Math.min(anchor.getDate(), 22) - (i % 2 && anchor.getDate() > 1 ? 1 : 0),
-    )
-    return { name, kind, amount, date, dir: i % 3 === 1 ? 'Received' : 'Sent' }
-  })
+  const entries = giftHistory(anchor)
   const matches = (f) => entries.filter((e) => e.dir === f)
   const groups = new Map()
   for (const e of matches(filter)) {
@@ -297,7 +234,7 @@ function CalendarActivity({ anchor, show, children }) {
             {items.map((e) => (
               <button
                 className="gc-row"
-                key={e.name}
+                key={e.id}
                 onClick={() => show({ receipt: e })}
               >
                 <span className="gc-person">
@@ -332,7 +269,8 @@ export default function Calendar({
 }) {
   const [data, setData] = useState(initialData)
   const [today, setToday] = useState(() => dateAt(new Date()))
-  const [selected, select] = useState(today)
+  const [selected, select] = useState(focus?.date || today)
+  const [mode, setMode] = useState(calendarMode)
   const [month, showMonth] = useState(false)
   const heroBox = useRef(null)
   const before = useRef(null)
@@ -344,13 +282,13 @@ export default function Calendar({
     if (before.current) monthMotion(heroBox.current, before.current, month)
     before.current = null
   }, [month])
-  const [sheet, show] = useState(null)
+  const [sheet, show] = useState(focus?.add ? { add: true } : null)
   const [saved, setSaved] = useState(true)
   const scroll = useRef(null)
   const swipe = useRef(null)
   useEffect(() => {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(data))
+      saveCalendar(data)
     } catch {
       setSaved(false)
     }
@@ -365,29 +303,8 @@ export default function Calendar({
     }, 30000)
     return () => clearInterval(timer)
   }, [today])
-  const anchor = new Date(data.anchor + 'T12:00')
   const events = [
-    ...data.events.map((e, customIndex) => ({
-      ...e,
-      customIndex,
-      id: 'c' + customIndex,
-      date: new Date(e.date + 'T12:00'),
-    })),
-    ...sampleEvents.map(([offset, name, kind], i) => {
-      const edited = data.samples?.[i]
-      return {
-        name,
-        kind,
-        reminders: ['1 Day Before'],
-        ...edited,
-        sample: i,
-        id: 's' + i,
-        // samples follow today so the demo never goes stale
-        date: edited?.date
-          ? new Date(edited.date + 'T12:00')
-          : dateAt(today, offset),
-      }
-    }),
+    ...occasionsFrom(data, today),
     ...lists
       .map(
         (l, index) =>
@@ -418,7 +335,7 @@ export default function Calendar({
         : ''
   const current = events.filter((e) => e.date >= selected && e.date <= end)
   const upcoming = events.filter((e) => e.date > selected)
-  const [focused, focusEvent] = useState(focus || null)
+  const [focused, focusEvent] = useState(focus?.name ? focus : null)
   const hero =
     current.find(
       (e) =>
@@ -490,6 +407,16 @@ export default function Calendar({
     setMonth(false, tapped)
     scroll.current.scrollTop = 0
   }
+  function openProfile(name, from) {
+    document.dispatchEvent(new CustomEvent('pals-open', {detail:{
+      name,
+      calendar:{
+        from,
+        onEvent: event => show({event:event.id}),
+        onAdd: () => show({add:true}),
+      },
+    }}))
+  }
   function act(e) {
     if (e.kind === 'Wishlist') openDetail(e.index)
     else show({ gift: e })
@@ -549,7 +476,6 @@ export default function Calendar({
     )
     .join(' · ')
   const theme = hero?.occasion || hero?.kind || 'Other'
-  const scene = theme === 'Anniversary' ? 'Romantic' : theme
   const receipt = sheet?.receipt
   const removeEvent = (event) => {
     setData({
@@ -560,21 +486,11 @@ export default function Calendar({
   }
   return (
     <>
-      <div className="gc-scenery" data-scene={scene} aria-hidden="true">
-        {scene === 'Birthday' && <Film />}
-        <div className="gc-landscape">
-          {['Graduation', 'Work', 'Romantic', 'Marriage'].includes(scene) && (
-            <>
-              <div className="gc-air" />
-              <div className="gc-light" />
-              <div className="gc-reflections" />
-            </>
-          )}
-        </div>
-        <CalendarWaves />
+      <div className="gc-scenery" aria-hidden="true">
+        <Clip event={hero || { name: '', kind: 'Other' }} className="gc-film" />
       </div>
       <header className="gc-bar" data-theme={theme}>
-        <PeriodPicker value={period} onPick={choosePeriod} />
+        <PeriodPicker value={period} onPick={choosePeriod} tone={mode} />
         <div>
           <button aria-label="Previous period" onClick={() => navigate(-1)}>
             <Icon name="back" />
@@ -593,6 +509,23 @@ export default function Calendar({
             <Icon name="back" />
           </button>
         </div>
+        <button
+          className="gc-mode"
+          aria-label={mode === 'light' ? 'Switch to dark' : 'Switch to light'}
+          onClick={() => {
+            const next = mode === 'light' ? 'dark' : 'light'
+            setMode(next)
+            setCalendarMode(next)
+          }}
+        >
+          <svg className="gc-sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />
+          </svg>
+          <svg className="gc-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z" />
+          </svg>
+        </button>
         <button
           aria-label={month ? 'Show summary' : 'Show month'}
           onClick={toggleMonth}
@@ -682,7 +615,7 @@ export default function Calendar({
                 </>
               ) : hero ? (
                 <>
-                  <Title event={hero} text={title} />
+                  <Title event={hero} text={title} onProfile={openProfile} />
                   {hero.customIndex != null && (
                     <button
                       className="gc-manage"
@@ -692,7 +625,9 @@ export default function Calendar({
                     </button>
                   )}
                   <p>
-                    <span className="gc-emoji">{emoji[hero.kind] || '🎁'}</span>
+                    <span className="gc-emoji">
+                      <OccasionIcon event={hero} />
+                    </span>
                     {hero.kind !== 'Birthday' &&
                       (hero.label || hero.kind) + ' · '}
                     {fmt(hero.date, {
@@ -731,7 +666,7 @@ export default function Calendar({
         <div className="gc-body">
           <CalendarActivity
             key={weekly ? weekRange : key(selected)}
-            anchor={anchor}
+            anchor={today}
             show={show}
           >
             {!saved && <p>New occasions will only last for this session.</p>}
@@ -750,9 +685,7 @@ export default function Calendar({
                     today={today}
                     onSelect={(row) => {
                       if (e.kind === 'Wishlist') return act(e)
-                      const from = row.getBoundingClientRect()
-                      pick(e.date, e)
-                      show({ event: e.id, from })
+                      openProfile(e.name, row)
                     }}
                   />
                 ))}
@@ -784,8 +717,8 @@ export default function Calendar({
           from={sheet.from}
           face={<Face name={opened.name} />}
           phone={contacts.find(([n]) => n === opened.name)?.[3]}
-          emoji={emoji[opened.kind] || '🎁'}
-          film={opened.kind === 'Birthday' && <Film />}
+          icon={<OccasionIcon event={opened} />}
+          film={<Clip event={opened} className="gc-film" />}
           onEdit={(step) => show({ event: opened.id, edit: step + 1 })}
           onGift={() => show({ gift: opened })}
           onClose={() => show(null)}
@@ -800,7 +733,18 @@ export default function Calendar({
           onSave={(next, date) => change(opened, next, date)}
         />
       )}
-      {sheet && !sheet.add && !sheet.event && (
+      {receipt && (
+        <GiftReceipt
+          entry={receipt}
+          product={products.find((p) => p.id === receipt.gift)}
+          face={<button className="receipt-contact" aria-label={'View profile for '+receipt.name}
+            onClick={e=>openProfile(receipt.name,e.currentTarget)}><Face name={receipt.name} history /></button>}
+          icon={<Icon name={icons[receipt.kind]} />}
+          onClose={() => show(null)}
+          onGift={() => show({ gift: receipt })}
+        />
+      )}
+      {sheet && !receipt && !sheet.add && !sheet.event && (
         <div
           className="gc-overlay"
           onClick={(e) => {
@@ -874,7 +818,7 @@ export default function Calendar({
                 <textarea
                   aria-label="Your wish"
                   defaultValue={
-                    occasions[sheet.wish.kind][1] +
+                    (occasions[sheet.wish.kind] || occasions.Other)[1] +
                     ', ' +
                     sheet.wish.name.split(' ')[0] +
                     '! Wishing you a day full of joy.'
@@ -895,22 +839,6 @@ export default function Calendar({
                   }}
                 >
                   {sheet.status || 'Copy wish'}
-                </button>
-              </>
-            )}
-            {receipt && (
-              <>
-                <h2>{receipt.kind}</h2>
-                <p>
-                  {receipt.dir === 'Sent' ? 'Sent to ' : 'Received from '}
-                  {receipt.name} · {fmt(receipt.date, { dateStyle: 'medium' })}
-                </p>
-                <h1>₵{receipt.amount}</h1>
-                <button
-                  className="gc-primary"
-                  onClick={() => show({ gift: receipt })}
-                >
-                  Choose a gift for {receipt.name.split(' ')[0]}
                 </button>
               </>
             )}

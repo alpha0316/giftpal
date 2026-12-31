@@ -1,0 +1,94 @@
+/* The greeting row and the nav bar, measured from Figma 13849:7550. Loaded after legacy.css. */
+#home .greet {
+  gap: 12px;
+}
+#home .greet > img {
+  width: 37px;
+  height: 37px;
+}
+#home .greet b {
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: 500;
+  color: #000;
+  border-bottom-color: #555;
+}
+#home .greet p {
+  margin: 1px 0 0;
+  font-size: 14px;
+  line-height: 17px;
+  color: rgba(0, 0, 0, 0.5);
+}
+#home .bellb {
+  margin-left: auto;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* ---- nav bar ---- */
+.nav {
+  justify-content: space-between;
+  padding: 14px 15px 0;
+  border-radius: 4px 4px 0 0;
+  filter: drop-shadow(0 -4px 20px rgba(0, 0, 0, 0.09));
+}
+.nav button {
+  flex: 0 0 70px;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: rgba(0, 0, 0, 0.5);
+}
+.nav button.on {
+  font-weight: 400;
+  color: #9c008f;
+}
+.nav::before {
+  top: -38px;
+  width: 72px;
+  height: 72px;
+  margin-left: -36px;
+}
+.nav .ear {
+  top: -12px;
+  width: 12px;
+  height: 12px;
+}
+.nav .ear.r {
+  left: calc(50% + 34.9px);
+  background: radial-gradient(circle at 100% 0, transparent 11.5px, #fff 12px);
+}
+.nav .ear.l {
+  left: calc(50% - 46.9px);
+  background: radial-gradient(circle at 0 0, transparent 11.5px, #fff 12px);
+}
+.nav .gbtn,
+.nav.dark .gbtn {
+  top: -44px;
+  width: 55px;
+  height: 55px;
+  border: 1px solid #fff;
+  background: #ffe6fd !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 4px 6px rgba(156, 0, 143, 0.2)) !important;
+}
+.nav.dark .gbtn {
+  border-color: #1e1e1e;
+}
+.nav .gbtn img {
+  width: 34px;
+  height: 34px;
+}
+.nav .mid span {
+  margin-top: 32px;
+}
+.nav.dark .ear.r {
+  background: radial-gradient(circle at 100% 0, transparent 11.5px, #141414 12px);
+}
+.nav.dark .ear.l {
+  background: radial-gradient(circle at 0 0, transparent 11.5px, #141414 12px);
+}
+.nav:not(.dark) :is([data-t='pals'], [data-t='more']):not(.on) svg.ni .ns {
+  stroke: rgba(0, 0, 0, 0.6);
+}

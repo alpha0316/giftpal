@@ -1,0 +1,232 @@
+/* Light calendar. Same layout as calendar-dark.css, only colours and the picture change. */
+#calendar[data-mode='light'],
+#calendar[data-mode='light']:has([data-theme]) {
+  --sky: #fff;
+  --glow: #fff;
+  --tide: #fff;
+  --accent: #9c008f;
+  --ink: #1c1c1e;
+  --soft: #7d7d83;
+  --line: rgba(0, 0, 0, 0.07);
+  background: #fff;
+  color: var(--ink);
+}
+#calendar.gc-shift :is(button, span, small, h1, h3, p, b, strong, div) {
+  transition:
+    background-color 0.4s,
+    border-color 0.4s,
+    color 0.4s;
+}
+
+/* ---- picture: the sky end of the clip, melting into the page ---- */
+#calendar[data-mode='light'] .gc-scenery {
+  background: #fff;
+}
+#calendar[data-mode='light'] .gc-scenery .gc-film {
+  top: var(--light);
+  filter: saturate(1.08);
+}
+#calendar[data-mode='light'] .gc-scenery .clip[data-show='true'] {
+  opacity: var(--soft);
+}
+#calendar[data-mode='light']:has(.gc-hero[data-month]) .gc-scenery::after {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.68),
+    rgba(255, 255, 255, 0.6) 12%,
+    rgba(255, 255, 255, 0.04) 18.5%,
+    rgba(255, 255, 255, 0.82) 27%,
+    rgba(255, 255, 255, 0.94) 34%,
+    #fff 42%
+  );
+}
+#calendar[data-mode='light']:has(.gc-hero[data-month='true']) .gc-scenery .gc-film {
+  filter: blur(16px) brightness(1.15);
+}
+#calendar[data-mode='light']:has(.gc-hero[data-month='true']) .gc-scenery::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.86) 30%, #fff 46%);
+}
+
+/* ---- top bar and headline ---- */
+#calendar[data-mode='light'] .gc-bar {
+  color: var(--ink);
+}
+#calendar[data-mode='light'] .gc-bar img {
+  filter: brightness(0);
+  opacity: 0.8;
+}
+#calendar[data-mode='light'] .gc-bar button.gc-today {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(0, 0, 0, 0.07);
+}
+#calendar[data-mode='light'] .gc-summary h1 {
+  color: var(--ink);
+}
+#calendar[data-mode='light'] .gc-who b {
+  color: #000;
+}
+#calendar[data-mode='light'] .gc-who .gc-face {
+  border-color: #fff;
+  background: #e4f7ea;
+  color: #1a8f43;
+}
+#calendar[data-mode='light'] .gc-summary p,
+#calendar[data-mode='light'] .gc-scroll p,
+#calendar[data-mode='light'] .gc-manage {
+  color: #5e5e63; /* solid, or the emoji fade too */
+}
+#calendar[data-mode='light'] .gc-actions button {
+  color: #fff;
+  background: #9c008f;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+
+/* ---- month ---- */
+#calendar[data-mode='light'] .gc-week small {
+  color: var(--soft);
+}
+#calendar[data-mode='light'] .gc-week button[aria-current] {
+  color: #d6006f;
+}
+#calendar[data-mode='light'] .gc-week button[aria-pressed='true'] {
+  background: #1c1c1e;
+  color: #fff;
+}
+
+/* ---- tabs ---- */
+#calendar[data-mode='light'] .gc-history {
+  color: var(--ink);
+}
+#calendar[data-mode='light'] .gc-sticky {
+  background: linear-gradient(transparent, #fff 60%, transparent);
+}
+#calendar[data-mode='light'] .gc-filters {
+  background: #f3f3f6;
+  border-color: rgba(0, 0, 0, 0.05);
+}
+#calendar[data-mode='light'] .gc-filters button {
+  color: rgba(0, 0, 0, 0.6);
+}
+#calendar[data-mode='light'] .gc-filters span,
+#calendar[data-mode='light'] .gc-filters [aria-pressed='true'] span {
+  background: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.7);
+}
+#calendar[data-mode='light'] .gc-filters [aria-pressed='true'] {
+  color: var(--ink);
+}
+#calendar[data-mode='light'] .gc-filters [aria-pressed='true']::before {
+  background: conic-gradient(
+    from var(--kvg),
+    rgba(247, 79, 158, 0.1),
+    #f74f9e 50deg,
+    #ff8cc0 72deg,
+    rgba(247, 79, 158, 0.1) 130deg,
+    rgba(156, 0, 143, 0.08) 180deg,
+    rgba(156, 0, 143, 0.6) 235deg,
+    rgba(156, 0, 143, 0.08) 300deg,
+    rgba(247, 79, 158, 0.1)
+  );
+}
+#calendar[data-mode='light'] .gc-filters [aria-pressed='true']::after {
+  background: #fff;
+}
+
+/* ---- occasions ---- */
+#calendar[data-mode='light'] .gc-period h3,
+#calendar[data-mode='light'] .gc-group h3 {
+  color: var(--soft);
+}
+#calendar[data-mode='light'] .gc-period[data-today='true'] h3 {
+  color: var(--ink);
+}
+#calendar[data-mode='light'] button.gc-event {
+  background: #fafafa;
+  border-color: var(--line);
+}
+#calendar[data-mode='light'] .gc-event:active {
+  background: #f1f1f4;
+}
+#calendar[data-mode='light'] .gc-period[data-today='true'] .gc-event {
+  background: linear-gradient(180deg, #fafafa 52%, #ffd3e8);
+}
+#calendar[data-mode='light'] .gc-date {
+  background: #fff;
+  color: var(--ink);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+#calendar[data-mode='light'] .gc-date small {
+  background: #f1f1f4;
+  color: rgba(0, 0, 0, 0.65);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+#calendar[data-mode='light'] .gc-period[data-today='true'] .gc-date small {
+  background: #f08;
+  color: #fff;
+}
+#calendar[data-mode='light'] .gc-divider img {
+  filter: brightness(0);
+  opacity: 0.22;
+}
+#calendar[data-mode='light'] .gc-face {
+  background: #e4f7ea;
+  color: #1a8f43;
+}
+#calendar[data-mode='light'] :is(.gc-event-copy, .gc-row),
+#calendar[data-mode='light'] .gc-event-copy strong {
+  color: var(--ink);
+}
+#calendar[data-mode='light'] :is(.gc-event-copy, .gc-row) small {
+  color: var(--soft);
+}
+#calendar[data-mode='light'] .gc-group {
+  background: #f5f5f7;
+}
+#calendar[data-mode='light'] .gc-group > div {
+  background: #fff;
+  border: 0.5px solid var(--line);
+}
+#calendar[data-mode='light'] .gc-person i {
+  border-color: #fff;
+}
+#calendar[data-mode='light'] .gc-row small img {
+  filter: none;
+}
+#calendar[data-mode='light'] .gc-add {
+  border-color: #fff;
+}
+/* the event card keeps its photo and white text in both modes */
+#calendar[data-mode='light'] .ev-scene .gc-film {
+  top: -196px;
+  filter: none !important;
+}
+
+/* ---- light / dark switch ---- */
+.gc-bar button.gc-mode {
+  position: absolute;
+  right: 56px;
+  top: 0;
+  width: 38px;
+  color: #fff;
+}
+#calendar[data-mode='light'] .gc-bar button.gc-mode {
+  color: rgba(0, 0, 0, 0.8);
+}
+.gc-mode svg {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.25s;
+}
+#calendar[data-mode='light'] .gc-sun,
+#calendar[data-mode='dark'] .gc-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gc-mode svg {
+    transition: none;
+  }
+}

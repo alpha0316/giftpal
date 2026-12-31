@@ -1095,3 +1095,10 @@ html.m .dt.dark .dfab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 html:not(.m) .hbag{top:18px}
 .phone.sb-dark:has(#detail:not(.dark):not(.hidden)) .homebar{background:#0E0E10}
 .phone:has(#s-preview.on) .homebar{background:#fff!important}
+
+#home-sec{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#home-clear{font-size:15px;font-weight:500;color:#9C008F;padding:4px 0}#home-clear[hidden]{display:none}
+.bellb{flex-shrink:0;display:grid;place-items:center;width:24px;height:36px}
+.hslot{grid-column:1/-1;min-width:0}.hslot:empty{display:none}
+#home.no-card #rwrap,#home.no-card #rpager{display:none}
+#home:has(.sr) .rwrap{margin-top:-50px}

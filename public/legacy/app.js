@@ -9,13 +9,13 @@ function mark(i){S.done.add(i);renderSteps()}
 function renderSteps(){const n=[...Array(6).keys()].find(i=>!S.done.has(i));$("steps").innerHTML=STEPS.map((t,i)=>`<li class="${S.done.has(i)?'done':i===n?'now':''}"><i>${S.done.has(i)?'✓':i+1}</i>${t}</li>`).join("")}
 
 /* ---- nav ---- */
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==="x")return toast("Not part of this prototype");setTab(t)});
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t==="more")return toggleMore();if(t==="pals")return openPals();if(t==="x")return toast("Not part of this prototype");setTab(t)});
 function setTab(t){S.tab=t;$("home").classList.toggle("hidden",t!=="home");$("wishlists").classList.toggle("hidden",t!=="wishlists");
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="wishlists"){renderWL();mark(5)}}
 
 /* ---- hearts ---- */
 function toggleHeart(id){
- const el=$("h-"+id);el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
+ const el=$("h-"+id)||document.createElement("i");el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
  if(S.hearts[id]){const l=S.lists.find(l=>l.items.includes(id));const sn=snapRemove(id);if(l)l.items=l.items.filter(x=>x!==id);S.hearts[id]=false;el.classList.remove("on");return toast("Removed from wishlist",id,false,sn)}
  mark(0);
  if(!S.lists.length){S.pending=id;S.form={name:"",occ:null,date:null,time:"09:41",note:""};syncForm();openSheet("create")}
@@ -131,6 +131,10 @@ Object.assign(GIFTS,{
  b6:{name:"Birthday Combo Treat",img:"assets/p-gift-box.png",bg:"#E4FFF0",price:"85",by:"Pizza Inn Ghana",rate:"4.8",tag:["inst","Instant Delivery"]},
  b7:{name:"Ride Credits Voucher",img:"assets/p-ride-credits.png",full:true,bg:"#F0455F",price:"50",by:"Bolt Ghanast City",rate:"4.6",tag:["same","Same Day"]},
  b8:{name:"Movie Night Experience",img:"assets/p-movie-night.png",full:true,bg:"#FFE6EE",price:"180",by:"Silverbird Cinemas",rate:"4.9",tag:["same","Same Day"]}});
+GIFTS.headphones={
+ name:"Over-ear Headphones",img:"assets/pals/headphones.png",bg:"#F6F6F6",price:"280",
+ description:"Black over-ear headphones with cushioned ear cups and an adjustable headband."
+};
 const HOME_IDS=["b1","b2","b3","b4","b5","b6","b7","b8"];
 const BOLT_SVG='<svg width="11" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>';
 
@@ -168,11 +172,11 @@ function setCreateMode(){const e=S.editIdx!=null;$("cr-title").textContent=e?"Ed
 
 /* ---- hearts / create (overrides) ---- */
 function toggleHeart(id){
- const el=$("h-"+id);el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
- if(S.hearts[id]){const sn=snapRemove(id);S.lists.forEach(l=>l.items=l.items.filter(x=>x!==id));S.hearts[id]=false;el.classList.remove("on");return toast("Removed from wishlist",id,false,sn)}
+ const el=$("h-"+id)||document.createElement("i");el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
+ if(S.hearts[id]){const sn=snapRemove(id);S.lists.forEach(l=>l.items=l.items.filter(x=>x!==id));S.hearts[id]=false;el.classList.remove("on");paintHearts();return toast("Removed from wishlist",id,false,sn)}
  mark(0);
  if(!S.lists.length){S.pending=id;S.editIdx=null;S.form=blankForm();syncForm();openSheet("create")}
- else{const l=S.lists[S.cur??0];l.items.push(id);S.hearts[id]=true;el.classList.add("on");toast(`Saved to <b>${esc(l.name)}</b>`,id,true)}
+ else{const l=S.lists[S.cur??0];l.items.push(id);S.hearts[id]=true;el.classList.add("on");paintHearts();toast(`Saved to <b>${esc(l.name)}</b>`,id,true)}
 }
 function createWishlist(){
  const name=S.form.name.trim();
@@ -226,7 +230,7 @@ function peopleHTML(l){
  const f=S.pf,m=x=>f==="all"||x.t===f;
  const seg=[["all","All Pals",12],["pub","Public",8],["close","Close Circle",4]];
  const rcv='<span class="rcv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13V8l8-4 8 4v5M4 13l8 4 8-4M4 13v5l8 4 8-4v-5"/></svg></span>';
- const a=PALS.filter(m).map(p=>`<div class="pr2"><img class="a" src="${p.img}" alt=""><div><b>${p.n}</b><small>${p.s}</small></div>${p.g?rcv:""}</div>`).join("");
+ const a=PALS.filter(m).map(p=>`<div class="pr2" style="cursor:pointer" onclick="openPals('${p.n}')"><img class="a" src="${p.img}" alt=""><div><b>${p.n}</b><small>${p.s}</small></div>${p.g?rcv:""}</div>`).join("");
  const g=GEN.filter(m).map(p=>`<div class="pr2"><span class="ini" style="background:${p.c}">${p.i}</span><div><b>${p.n}</b><small>${p.s}</small></div></div>`).join("");
  return`<div class="seg">${seg.map(([k,t,c])=>`<button class="${f===k?'on':''}" onclick="S.pf='${k}';renderDetail()">${t}<em>${c}</em></button>`).join("")}</div>${a?`<div class="sec2">From your pals</div>${a}`:""}${g?`<div class="sec2">General</div>${g}`:""}`}
 function addPals(){S.lists[S.detail].pals=true;renderDetail();toast("12 people added to your circle")}
@@ -360,14 +364,20 @@ function cardHTML(id,o){o=o||{};const g=GIFTS[id];
  
  if(g.custom){if(g.qty>1)parts.push(`<span class="pq">Qty ${g.qty}</span>`)}
  return`<div class="pc" data-id="${id}"><div class="pbox">${img}${heart}</div><div class="pinfo">${by}<div class="pnm">${esc(g.name)}</div><div class="ppr">${parts.join('<i class="dt"></i>')}</div></div></div>`}
-function renderHome(){$("home-grid").innerHTML=HOME_IDS.map(id=>cardHTML(id,{hid:"h-"+id,click:"toggleHeart('"+id+"')"})).join("")}
+/* Home listing. S.shop narrows it to gifts for someone; the reminder cards sit in the slots between products */
+function renderHome(){const f=S&&S.shop,max=f&&f.max,ids=HOME_IDS.filter(id=>!max||+GIFTS[id].price<=max),card=id=>cardHTML(id,{hid:"h-"+id,click:"toggleHeart('"+id+"')",on:!!(S&&S.hearts[id])});
+ $("home-grid").innerHTML=f?ids.map(card).join(""):ids.slice(0,4).map(card).join("")+'<div class="hslot" id="slot-fan"></div>'+ids.slice(4,6).map(card).join("")+'<div class="hslot" id="slot-strip"></div>'+ids.slice(6).map(card).join("");
+ $("home-title").textContent=f?`Gifts For ${f.names}${max?` Under ₵${max}`:""}`:"Featured Gifts";$("home-clear").hidden=!f;
+ document.dispatchEvent(new Event("home-render"))}
+function shopFor(names,max){S.shop=names?{names,max}:null;renderHome();if(!names)return;
+ const c=$("home").querySelector(".content"),t=$("home-sec"),k=c.getBoundingClientRect().height/c.offsetHeight||1;c.scrollTo({top:c.scrollTop+(t.getBoundingClientRect().top-c.getBoundingClientRect().top)/k-14,behavior:"smooth"})}
 function wishesHTML(l){const n=l.items.length;
  if(!n){const o=l.occ?l.occ[0]:null;return`<div class="emp"><img src="assets/png-27.png" alt=""><h3>Perfect For Your ${o?esc(o):"Special Day"}</h3><p>Celebrate your special day with gifts and experiences tailored to your ${o?esc(o.toLowerCase())+" ":""}wishlist.</p></div>`}
  const seg=[["all","All Gifts"],["received","Received"],["pending","Pending"]];
  const got=gotCount(l),list=S.wf==="received"?l.items.slice(0,got):S.wf==="pending"?l.items.slice(got):l.items;
  const cards=list.map(id=>cardHTML(id,{on:true,click:`removeWish('${id}')`})).join("");
  return`<div class="seg">${seg.map(([k,t])=>`<button class="${S.wf===k?'on':''}" onclick="S.wf='${k}';renderDetail()">${t}</button>`).join("")}</div>`+(list.length?`<div class="wg">${cards}</div>`:`<div class="emp" style="padding-top:60px"><h3 style="font-size:19px">Nothing here yet</h3><p>Gifts your pals buy for you will show up here.</p></div>`)}
-const _ra3=resetAll;resetAll=function(){renderHome();_ra3()};
+const _ra3=resetAll;resetAll=function(){if(S)S.shop=null;renderHome();_ra3()};
 
 
 /* ---- occasion reminder carousel ---- */
@@ -517,13 +527,14 @@ const _toastU=toast;toast=function(html,id,change,undo){_toastU(html,id,change);
 function productIcon(name){return `<img src="assets/product/${name}.svg" alt="">`}
 let pgId=null;
 function openProduct(id){const g=GIFTS[id];if(!g||g.custom)return;pgId=id;
- const rows=[["description","Description","Make their special day unforgettable with fresh, hand-picked blooms, beautifully wrapped and delivered with care."],["redeem","How To Redeem","A customer service personnel will reach out to you to confirm the delivery details and schedule."],["delivery","Delivery","Gift codes are delivered instantly via SMS and email once the payment is confirmed."],["returns","Returns & Cancellations","Gift codes can be exchanged for another item within 24 hours of purchase, subject to availability."]];
+ const description=g.description||"Make their special day unforgettable with fresh, hand-picked blooms, beautifully wrapped and delivered with care.";
+ const rows=[["description","Description",description],["redeem","How To Redeem","A customer service personnel will reach out to you to confirm the delivery details and schedule."],["delivery","Delivery","Gift codes are delivered instantly via SMS and email once the payment is confirmed."],["returns","Returns & Cancellations","Gift codes can be exchanged for another item within 24 hours of purchase, subject to availability."]];
  $("pgs").innerHTML=`<div class="pgt"><button class="pgb" onclick="closeProduct()" aria-label="Back">${productIcon('back')}</button>
  <div class="pgr"><button class="heart" id="pg-h" onclick="pgHeart()" aria-label="Wishlist">${productIcon('heart')}${HEART_SVG}</button><button aria-label="More">${productIcon('more')}</button></div>
- <div class="pimgb">${g.img?`<img src="${g.img}" alt="">`:`<span class="em">🎁</span>`}</div><div class="pgc"><b>1</b> / 8</div></div>
- <div class="pgsh"><h1>${esc(g.name)}</h1><p class="ds">A stunning arrangement of fresh roses, lilies, and seasonal blooms. Handcrafted by our expert florists in <a>Read more</a></p>
- <div class="rt"><span>${productIcon('star')} <b>${g.rate||4.6}</b></span><i></i><u>245 reviews</u></div><hr>
- <div class="pgst"><span class="lg">${esc((g.by||"B")[0])}</span><div><b>${esc(g.by||"Blush Bloom")}</b><small>Accra, Ghana</small></div><button class="vs" onclick="toast(WNOTE)">Visit Store</button></div><hr>
+ <div class="pimgb">${g.img?`<img src="${g.img}" alt="">`:`<span class="em">🎁</span>`}</div>${id==="headphones"?"":'<div class="pgc"><b>1</b> / 8</div>'}</div>
+ <div class="pgsh"><h1>${esc(g.name)}</h1><p class="ds">${g.description?esc(g.description):"A stunning arrangement of fresh roses, lilies, and seasonal blooms. Handcrafted by our expert florists in <a>Read more</a>"}</p>
+ ${g.rate?`<div class="rt"><span>${productIcon('star')} <b>${g.rate}</b></span><i></i><u>245 reviews</u></div><hr>`:""}
+ ${g.by?`<div class="pgst"><span class="lg">${esc((g.by||"B")[0])}</span><div><b>${esc(g.by||"Blush Bloom")}</b><small>Accra, Ghana</small></div><button class="vs" onclick="toast(WNOTE)">Visit Store</button></div><hr>`:""}
  ${rows.map(r=>`<button class="acr" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.classList.toggle('open'))"><span class="ti">${productIcon(r[0])}</span><span class="tx"><b>${r[1]}</b><small>${r[2]}</small></span><span class="pl" aria-hidden="true">${productIcon('add')}</span></button>`).join("")}
  <div style="height:190px"></div></div>`;
  pgQty=1;$("pg-q").textContent=1;$("pg-p").textContent=g.price?"₵"+g.price:"";
@@ -532,7 +543,7 @@ function closeProduct(){$("pg").classList.remove("on")}
 function pgHeart(){if(!pgId)return;toggleHeart(pgId);syncPg();const h=$("pg-h");if(h){h.classList.remove("pop");void h.offsetWidth;h.classList.add("pop")}}
 let pgQty=1;function pgQ(d){pgQty=Math.max(1,Math.min(99,pgQty+d));$("pg-q").textContent=pgQty}
 function syncPg(){if(!pgId)return;const h=$("pg-h");if(h)h.classList.toggle("on",!!S.hearts[pgId])}
-const _phP=paintHearts;paintHearts=function(){_phP.apply(this,arguments);syncPg()};
+const _phP=paintHearts;paintHearts=function(){_phP.apply(this,arguments);syncPg();document.dispatchEvent(new Event("wishlist-change"))};
 document.addEventListener("click",e=>{const c=e.target.closest(".pc[data-id],.wc[data-id]");if(!c||e.target.closest(".heart"))return;openProduct(c.dataset.id)});
 (function(){const h=$("home"),b=h&&h.querySelector(".content");if(!b)return;
  b.addEventListener("scroll",()=>{const t=b.scrollTop,c=h.classList.contains("col");
@@ -555,7 +566,8 @@ resetAll();
   nav.classList.add("hide");clearTimeout(t);t=setTimeout(()=>nav.classList.remove("hide"),220)},true)})();
 
 /* ---- Calendar page: rendered by src/components/Calendar.jsx ---- */
-const _avCal=applyView;applyView=function(){_avCal();$("nav").classList.toggle("dark",S.view==="calendar");$("phone").classList.toggle("sb-dark",S.view==="calendar"||S.view==="detail");const hv=document.querySelector("#calendar video");if(hv){if(S.view==="calendar")hv.play().catch(()=>{});else hv.pause()}};
+const calDark=()=>$("calendar").dataset.mode!=="light";
+const _avCal=applyView;applyView=function(){_avCal();$("nav").classList.toggle("dark",S.view==="calendar"&&calDark());document.querySelector("#nav [data-t=more]").classList.toggle("on",S.view==="calendar");$("phone").classList.toggle("sb-dark",S.view==="calendar"&&calDark()||S.view==="detail");const hv=document.querySelector("#calendar video");if(hv){if(S.view==="calendar")hv.play().catch(()=>{});else hv.pause()}};
 
 /* ================= Birthday card -> Calendar: liquid glass opening =================
    The card is the window. It squeezes, then each edge springs outwards on its own, while a band of
@@ -576,13 +588,13 @@ function mgRun(dur,draw){let t=0,last=0,warm=0;MG.anims.forEach(a=>a.pause());dr
   else{t+=Math.min(40,now-last);last=now}
   if(MG.hold!=null&&t>=MG.hold){draw(MG.hold/1000);MG.anims.forEach(a=>{a.pause();a.currentTime=MG.hold});return}
   if(t>=dur){mgStop();return}draw(t/1000);MG.raf=requestAnimationFrame(f)};MG.raf=requestAnimationFrame(f)}
-const MG_BITS=".greet,.search,.cats,#rpager,h2.sec,.pc,h1,.wlt,.wlnew";
+const MG_BITS=".hslot,.sr,.greet,.search,.cats,#rpager,h2.sec,.pc,h1,.wlt,.wlnew";
 function mgSetup(home){const cal=$("calendar"),ph=$("phone");home.classList.remove("hidden");home.classList.add("mg-under");cal.classList.add("mg-over");ph.classList.add("mg-live");
  const L=[mgLayer("mg-dim",home),mgLayer("mg-wave",ph),mgLayer("mg-rim",ph),mgLayer("mg-sheen",ph)];MG.on=true;
  MG.end=()=>{cancelAnimationFrame(MG.raf);MG.anims.forEach(a=>a.cancel());MG.anims=[];L.forEach(x=>x.remove());ph.querySelectorAll(".mg-dust").forEach(x=>x.remove());
   home.classList.remove("mg-under");cal.classList.remove("mg-over");ph.classList.remove("mg-live");cal.style.clipPath=cal.style.webkitClipPath=cal.style.opacity="";mgMove(cal,0);MG.on=false;applyView()};
  return L}
-function mgMove(cal,y){cal.querySelectorAll(".gc-film,.gc-landscape,.gc-scroll").forEach(e=>{e.style.transform=y?`translateY(${y}px)`:""})}
+function mgMove(cal,y){cal.querySelectorAll(".gc-film,.gc-scroll").forEach(e=>{e.style.transform=y?`translateY(${y}px)`:""})}
 function mgClip(cal,rim,l,t,r,b,rad,W,H){const c=`inset(${t}px ${W-r}px ${H-b}px ${l}px round ${rad}px)`;cal.style.webkitClipPath=c;cal.style.clipPath=c;
  rim.style.cssText+=`;left:${l}px;top:${t}px;width:${r-l}px;height:${b-t}px;border-radius:${rad}px`}
 const mgCalm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -605,7 +617,7 @@ function mgOpen(card,i){const full=i>=0,under=$(S.view),k=full?1:.5,c=mgBox(card
  /* Calendar content condenses into place */
  const up=(e,delay,y)=>e&&mgAnim(e,[{opacity:0,transform:`translateY(${y}px) scale(.94)`,filter:"blur(10px)"},{opacity:1,transform:`translateY(${-y*.06}px) scale(1.004)`,filter:"blur(0px)",offset:.7},{opacity:1,transform:"none",filter:"blur(0px)"}],{duration:680,delay,easing:"cubic-bezier(.2,.8,.25,1)"});
  up(cal.querySelector(".gc-bar"),330,-26);up(cal.querySelector(".gc-actions"),250,22);up(cal.querySelector(".gc-filters"),290,44);cal.querySelectorAll(".gc-period h3,.gc-event").forEach((e,k)=>k<9&&up(e,340+k*48,64));
- mgAnim(cal.querySelector(".gc-add"),[{transform:"scale(0)"},{transform:"scale(1.12)",offset:.6},{transform:"scale(1)"}],{duration:520,delay:620,easing:"ease-out"});
+ const plus=cal.querySelector(".gc-add");if(plus)mgAnim(plus,[{transform:"scale(0)"},{transform:"scale(1.12)",offset:.6},{transform:"scale(1)"}],{duration:520,delay:620,easing:"ease-out"});
  let dark=false;
  const sp=full?1:1.22;
  mgRun(full?1350:1100,t=>{const sq=mgEase(t,0,.15)*(1-mgEase(t,.15,.3)),u=t-.15,px=mgSpring(u,15*(full?1:.8),.72),pt=mgSpring(u-.02,10.5*sp,.8),pb=mgSpring(u-.06,9.5*sp,.78),p=(pt+pb)/2;
@@ -617,8 +629,8 @@ function mgOpen(card,i){const full=i>=0,under=$(S.view),k=full?1:.5,c=mgBox(card
   /* light escapes from behind the glass and always runs a little ahead of it */
   const E=(26+(b-tp)*.24)*(full?1:.6),ww=(r-l)*1.75,wh=b-tp+E*2;wave.style.cssText=`left:${(l+r)/2-ww/2}px;top:${tp-E}px;width:${ww}px;height:${wh}px;opacity:${(full?1:.75)*mgEase(t,.05,.2)*(1-mgEase(t,.5,.85))}`;
   const w=mgEase(t,.16,1.1);sheen.style.transform=`translate(-50%,-50%) scale(${.6+w*4.2})`;sheen.style.opacity=.5*k*mgEase(t,.16,.4)*(1-mgEase(t,.6,1.05));
-  if(!dark&&b>H-70){dark=true;nav.classList.add("dark")}
-  ph.classList.toggle("sb-dark",tp<34)});
+  if(!dark&&b>H-70){dark=true;nav.classList.toggle("dark",calDark())}
+  ph.classList.toggle("sb-dark",tp<34&&calDark())});
 MG.back={view:under.id,i};
  if(full)setTimeout(()=>{if(S.view==="calendar"&&REM[i])remPulse(REM[i].cal||REM[i].n)},1400)}
 
@@ -633,7 +645,7 @@ function mgClose(card,t,full){const under=$(t),cal=$("calendar"),ph=$("phone"),W
   mgMove(cal,dy*mgSpring(t,12,.84));cal.style.opacity=1-mgEase(t,.36,.6);
   rim.style.opacity=mgEase(t,0,.12)*(1-mgEase(t,.42,.72));dim.style.opacity=1-mgEase(t,.05,.5)})}
 
-const _mgTab=setTab,MG_PAGES=["home","wishlists"],mgTabBtn=()=>document.querySelector("#nav [data-t=calendar]");
+const _mgTab=setTab,MG_PAGES=["home","wishlists"],mgTabBtn=()=>document.querySelector("#nav [data-t=more]");
 setTab=function(t){const src=MG.src;MG.src=null;
  if(t===S.view&&t==="calendar")return;
  mgStop();const calm=mgCalm()||!document.body.animate,back=MG.back;
@@ -658,3 +670,22 @@ function ovHTML(l){const n=l.items.length,{pct,left}=progress(l),ic=(f,z)=>`<img
  <div class="note"><h4>Your Wishlist Note<button onclick="editNote()" aria-label="Edit note">${ic("assets/detail/edit.svg",20)}</button></h4><div class="nt" id="nt">${esc(l.note||"")}</div></div>`}
 const _rdDk=renderDetail;renderDetail=function(){const r=_rdDk.apply(this,arguments),l=S.lists[S.detail];$("detail").classList.toggle("dark",detailDark);if(!l)return r;
  $("d-meta").innerHTML=wishMeta(l);return r};
+
+/* What the reminder components may ask the prototype to do */
+window.GP={view:()=>S.view,gifts:()=>HOME_IDS.map(id=>({...GIFTS[id],id})),openProduct:id=>openProduct(id),
+ getGift:id=>GIFTS[id]&&({...GIFTS[id],id}),
+ isWishSaved:id=>!!S.hearts[id],
+ toggleWishSaved:id=>{if(GIFTS[id])toggleHeart(id)},
+ shopFor:(people,max)=>shopFor(people.map(p=>p.name.split(" ")[0]).filter((n,i,a)=>a.indexOf(n)===i).join(" & "),max||0),
+ openOccasion(p){remFocus={name:p.name,kind:p.kind,customIndex:p.customIndex,date:p.date};setTab("calendar");remFocus=null},
+ addOccasion(){remFocus={add:true};setTab("calendar");remFocus=null},toast:t=>toast(esc(t)),openPals:(name,wishlist)=>openPals(name,wishlist),leavePals:()=>setTab(palsFrom),
+ giftFor(people){closeProduct();setTab("home");GP.shopFor(people)}};
+/* Pals: the board, straight to one person's page, or to their wishlist for an occasion. Back returns to where you came from */
+let palsFrom="home";
+function openPals(name,wishlist){if(S.view!=="pals")palsFrom=S.view==="detail"?"wishlists":S.view;mgStop();S.view="pals";applyView();document.dispatchEvent(new CustomEvent("pals-open",{detail:{name,wishlist}}))}
+const _avPals=applyView;applyView=function(){_avPals();const on=S.view==="pals";$("pals").classList.toggle("hidden",!on);if(on){$("nav").classList.remove("hide");MG.back=null}else $("phone").classList.remove("pal-in")};
+const _avRem=applyView;applyView=function(){_avRem();if(S.view==="home")document.dispatchEvent(new Event("home-render"))};
+document.dispatchEvent(new Event("home-render"));
+
+/* The More menu closes into the nav bar first, then the choice opens (src/components/moreMenu.js) */
+function pickMore(f){if(f.id==="calendar")setTab("calendar");else if(f.id==="wish")newFromTab();else toast(`<b>${esc(f.name)}</b> is coming soon`)}

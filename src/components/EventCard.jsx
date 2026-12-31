@@ -32,7 +32,7 @@ export default function EventCard({
   from,
   face,
   phone,
-  emoji,
+  icon,
   film,
   onEdit,
   onGift,
@@ -133,7 +133,7 @@ export default function EventCard({
           </Row>
           <Row label="Occasion" onEdit={() => onEdit(0)}>
             <p>
-              <span className="ev-emoji">{emoji}</span>
+              <span className="ev-emoji">{icon}</span>
               {event.label || event.kind}
             </p>
           </Row>
